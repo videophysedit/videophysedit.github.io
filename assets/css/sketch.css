@@ -63,7 +63,8 @@
   position: relative;
   margin-top: 46px; padding: 32px 22px 26px;
   border: 2.5px solid var(--ink-line);
-  border-radius: var(--wobble-a);
+  /* Only a slight unevenness: large radii bow the right edge of such a wide note */
+  border-radius: 14px 22px 12px 24px / 20px 12px 24px 14px;
   background: #fffdf2;
   box-shadow: 6px 7px 0 #315f84;
   rotate: -.5deg;
@@ -77,7 +78,18 @@
   background: rgba(255, 224, 143, .86);
   rotate: 4deg;
 }
-.task-equation > math { font-size: 24px; color: var(--ink-line); }
+/* The formula, set in HTML: italic serif variables, upright scripts, explicit spacing */
+.eq { font-family: Cambria, "STIX Two Text", "Times New Roman", serif; color: var(--ink-line); white-space: nowrap; }
+.task-equation > .eq { margin: 4px 0 0; font-size: 27px; line-height: 1.5; text-align: center; }
+.eq-var { font-style: italic; }
+.eq-fn { font-family: "Cambria Math", "STIX Two Math", Cambria, serif; margin-right: .12em; }
+.eq-op { margin: 0 .28em; }
+.eq-sep { margin-right: .22em; }
+.eq-paren { font-size: 1.05em; }
+.eq-sup, .eq-sub { position: relative; font-size: .64em; line-height: 0; vertical-align: baseline; }
+.eq-sup { top: -.72em; margin-left: .16em; } /* clears the italic V's top-right corner */
+.eq-sub { top: .34em; margin-left: .03em; font-style: italic; }
+.task-symbols dt.eq { font-size: 19px; }
 /* Each symbol of the legend is its own little sticker */
 .task-symbols { flex-wrap: wrap; gap: 14px 16px; margin-top: 22px; }
 .task-symbols > div {
@@ -96,7 +108,8 @@
 @media (max-width: 640px) {
   .task-equation { padding: 30px 14px 22px; }
   .task-equation::after { right: 6%; width: 70px; }
-  .task-equation > math { font-size: 20px; }
+  .task-equation > .eq { font-size: 22px; }
+  .task-symbols dt.eq { font-size: 17px; }
   .task-symbols dd { font-size: 13px; }
 }
 

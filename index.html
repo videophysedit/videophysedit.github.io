@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=polish-121">
   <link rel="stylesheet" href="assets/css/comparisons.css?v=comic-instructions-112">
   <link rel="stylesheet" href="assets/css/interactive-demo.css?v=large-screen-20261128">
-  <link rel="stylesheet" href="assets/css/sketch.css?v=sketch-1">
+  <link rel="stylesheet" href="assets/css/sketch.css?v=sketch-2">
   <link rel="stylesheet" href="assets/css/motion.css?v=motion-1">
   <script src="assets/js/content.js?v=arxiv-83" defer></script>
   <script src="assets/js/demo-layout.js?v=large-screen-73" defer></script>
@@ -165,15 +165,17 @@
         <p class="task-intro">We formulate physical counterfactual video editing (PCVE) as a new, unified task for physical interventions and their downstream consequences. Given a source video, a physical edit, and its execution frame, the goal is to generate a counterfactual video that preserves the factual history before the intervention and depicts the resulting motion and interactions afterward.</p>
         <div class="task-equation" aria-label="PCVE formulation">
           <span class="equation-tag" aria-hidden="true">PCVE formulation</span>
-          <math display="block" aria-label="V superscript cf equals F of V superscript src, e, and t subscript e.">
-            <msup><mrow><mi>V</mi><mspace width="0.07em"/></mrow><mtext>cf</mtext></msup><mo>=</mo>
-            <mrow><mi>𝓕</mi><mspace width="0.18em"/><mo stretchy="false">(</mo><msup><mrow><mi>V</mi><mspace width="0.07em"/></mrow><mtext>src</mtext></msup><mo>,</mo><mi>e</mi><mo>,</mo><msub><mi>t</mi><mi>e</mi></msub><mo stretchy="false">)</mo></mrow>
-          </math>
+          <!-- Set in HTML rather than MathML so script spacing is identical in every browser and at every page zoom -->
+          <p class="eq" role="math" aria-label="V superscript cf equals F of V superscript src, e, and t subscript e.">
+            <span class="eq-var">V</span><sup class="eq-sup">cf</sup>
+            <span class="eq-op">=</span>
+            <span class="eq-fn">𝓕</span><span class="eq-paren">(</span><span class="eq-var">V</span><sup class="eq-sup">src</sup><span class="eq-sep">,</span><span class="eq-var">e</span><span class="eq-sep">,</span><span class="eq-var">t</span><sub class="eq-sub">e</sub><span class="eq-paren">)</span>
+          </p>
           <dl class="task-symbols">
-            <div><dt><math><msup><mrow><mi>V</mi><mspace width="0.07em"/></mrow><mtext>src</mtext></msup></math></dt><dd>Source video</dd></div>
-            <div><dt><math><msup><mrow><mi>V</mi><mspace width="0.07em"/></mrow><mtext>cf</mtext></msup></math></dt><dd>Counterfactual video</dd></div>
-            <div><dt><math><mi>e</mi></math></dt><dd>Physical edit</dd></div>
-            <div><dt><math><msub><mi>t</mi><mi>e</mi></msub></math></dt><dd>Execution frame</dd></div>
+            <div><dt class="eq" aria-label="V superscript src"><span class="eq-var">V</span><sup class="eq-sup">src</sup></dt><dd>Source video</dd></div>
+            <div><dt class="eq" aria-label="V superscript cf"><span class="eq-var">V</span><sup class="eq-sup">cf</sup></dt><dd>Counterfactual video</dd></div>
+            <div><dt class="eq" aria-label="e"><span class="eq-var">e</span></dt><dd>Physical edit</dd></div>
+            <div><dt class="eq" aria-label="t subscript e"><span class="eq-var">t</span><sub class="eq-sub">e</sub></dt><dd>Execution frame</dd></div>
           </dl>
         </div>
         <figure class="task-figure">
