@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Hand-drawn skin
+   The contribution cards, the formula note and the interactive demo share one
+   cartoon language: a dark wobbly outline, flat offset shadows, comic lettering.
+   Layout stays in style.css and interactive-demo.css; this file only reskins.
+   Static tilts use the `rotate` property so they compose with transform animations.
+   ========================================================================== */
+:root {
+  --ink-line: #26394b;
+  --pop: #ffe08f;
+  /* Uneven corner radii bow the edges like a box drawn by hand */
+  --wobble-a: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  --wobble-b: 18px 225px 18px 255px / 255px 18px 225px 18px;
+  --wobble-c: 225px 20px 255px 16px / 16px 255px 20px 225px;
+  /* Large panels get only a slight unevenness, so their content is not clipped */
+  --wobble-panel: 26px 30px 24px 32px / 30px 24px 32px 26px;
+  --wobble-stage: 18px 22px 16px 24px / 22px 16px 24px 18px;
+}
+
+/* ---------------- Contributions at a glance: sticker cards ---------------- */
+.contribution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 48px 0 6px; padding: 0; list-style: none; }
+.contribution-grid > li { display: flex; }
+.contribution-card {
+  --accent: #315f84; --accent-soft: #bcd6ea; --card-bg: #eaf3fa; --tilt: -1.3deg;
+  position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: center; align-content: start; gap: 10px 12px;
+  width: 100%; padding: 30px 18px 20px;
+  border: 2.5px solid var(--ink-line);
+  border-radius: var(--wobble-a);
+  background: var(--card-bg); color: #3d4a59;
+  box-shadow: 5px 6px 0 var(--accent);
+  transform: rotate(var(--tilt));
+}
+.contribution-card:hover { text-decoration: none; }
+.contribution-card.is-method { --accent: #39756d; --accent-soft: #bfe0d8; --card-bg: #e8f5f1; --tilt: .9deg; border-radius: var(--wobble-b); }
+.contribution-card.is-benchmark { --accent: #75618a; --accent-soft: #d7cbe6; --card-bg: #f1ecf7; --tilt: -.7deg; border-radius: var(--wobble-c); }
+/* The label sits on the top edge like a stuck-on tag */
+.contribution-kicker, .equation-tag {
+  position: absolute; top: -16px; left: 16px;
+  padding: 2px 13px 3px;
+  border: 2px solid var(--ink-line); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: #fff; color: var(--accent, #315f84);
+  font: 700 13.5px/1.5 var(--comic); white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink-line);
+  rotate: -3deg;
+}
+.contribution-card.is-method .contribution-kicker { rotate: 2.5deg; }
+.contribution-doodle { grid-column: 1; grid-row: 1; width: 50px; height: 50px; fill: none; stroke: var(--ink-line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.contribution-doodle .d-white { fill: #fff; }
+.contribution-doodle .d-tint { fill: var(--accent-soft); }
+.contribution-doodle .d-accent { fill: var(--accent); }
+.contribution-doodle .d-pop { fill: var(--pop); }
+.contribution-card strong { grid-column: 2; grid-row: 1; color: var(--ink-line); font: 700 19px/1.3 var(--comic); }
+.contribution-copy { grid-column: 1 / -1; grid-row: 2; font-size: 13.5px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .contribution-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+  .contribution-card { --tilt: -.6deg; }
+  .contribution-card.is-method { --tilt: .5deg; }
+  .contribution-card.is-benchmark { --tilt: -.4deg; }
+}
+
+/* ---------------- Formula: a note taped to the page ---------------- */
+.task-equation {
+  position: relative;
+  margin-top: 46px; padding: 32px 22px 26px;
+  border: 2.5px solid var(--ink-line);
+  border-radius: var(--wobble-a);
+  background: #fffdf2;
+  box-shadow: 6px 7px 0 #315f84;
+  rotate: -.5deg;
+}
+/* A strip of tape on the top edge */
+.task-equation::after {
+  content: "";
+  position: absolute; top: -14px; right: 13%;
+  width: 96px; height: 26px;
+  border: 2px solid var(--ink-line); border-radius: 3px 7px 4px 8px;
+  background: rgba(255, 224, 143, .86);
+  rotate: 4deg;
+}
+.task-equation > math { font-size: 24px; color: var(--ink-line); }
+/* Each symbol of the legend is its own little sticker */
+.task-symbols { flex-wrap: wrap; gap: 14px 16px; margin-top: 22px; }
+.task-symbols > div {
+  --chip: #315f84;
+  gap: 9px; padding: 5px 15px 6px;
+  border: 2px solid var(--ink-line); border-radius: var(--wobble-a);
+  background: #eaf3fa;
+  box-shadow: 2.5px 3px 0 var(--chip);
+  rotate: -1.2deg;
+}
+.task-symbols > div:nth-child(2) { --chip: #39756d; background: #e8f5f1; border-radius: var(--wobble-b); rotate: .9deg; }
+.task-symbols > div:nth-child(3) { --chip: #b98a2f; background: #fff3cf; border-radius: var(--wobble-c); rotate: -.8deg; }
+.task-symbols > div:nth-child(4) { --chip: #75618a; background: #f1ecf7; border-radius: var(--wobble-b); rotate: 1.1deg; }
+.task-symbols dt { color: var(--ink-line); }
+.task-symbols dd { color: var(--ink-line); font: 700 14px/1.5 var(--comic); }
+@media (max-width: 640px) {
+  .task-equation { padding: 30px 14px 22px; }
+  .task-equation::after { right: 6%; width: 70px; }
+  .task-equation > math { font-size: 20px; }
+  .task-symbols dd { font-size: 13px; }
+}
+
+/* ---------------- Interactive demo ---------------- */
+.demo-shell {
+  border: 2.5px solid var(--ink-line);
+  border-radius: var(--wobble-panel);
+  box-shadow: 8px 9px 0 #315f84;
+}
+
+/* Scene tabs: the chosen one is a sticker lifted off the strip */
+.demo-scenes { gap: 10px; padding: 12px; border-bottom: 2.5px solid var(--ink-line); background: #eaf3fa; }
+.demo-scene-tab { border: 2px solid transparent; border-radius: var(--wobble-a); }
+.demo-scene-tab:nth-child(even) { border-radius: var(--wobble-b); }
+.demo-scene-tab:hover { background: rgba(255, 255, 255, .6); }
+.demo-scene-tab strong { font: 700 15px/1.35 var(--comic); }
+.demo-scene-tab[aria-selected="true"] { border-color: var(--ink-line); background: #fff; color: var(--ink-line); box-shadow: 3px 4px 0 var(--ink-line); rotate: -1deg; }
+.demo-scene-tab[aria-selected="true"]::after { display: none; }
+.demo-scene-thumb { border: 2px solid var(--ink-line); border-radius: 7px 9px 6px 10px; rotate: -3deg; }
+.demo-scene-tab:nth-child(even) .demo-scene-thumb { rotate: 2.5deg; }
+
+/* Numbered steps: blobby hand-drawn bubbles */
+.demo-steps { font-family: var(--comic); font-size: 16px; }
+.demo-steps li::before { width: 27px; height: 27px; border: 2px solid var(--ink-line); border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%; background: #fff; color: var(--ink-line); font-family: var(--comic); font-weight: 700; }
+.demo-steps li.is-current { color: var(--ink-line); }
+.demo-steps li.is-current::before { background: var(--pop); color: var(--ink-line); box-shadow: 2px 2px 0 var(--ink-line); }
+.demo-steps li.is-done::before { background: #bfe0d8; }
+
+/* Video panels */
+.demo-view > figcaption { font-size: 15px; }
+.demo-view > figcaption small { font-family: var(--comic); font-size: 11.5px; }
+.demo-stage { border: 2.5px solid var(--ink-line); border-radius: var(--wobble-stage); box-shadow: 4px 5px 0 #9fb2c2; }
+.demo-view-result .demo-stage { border-color: var(--ink-line); box-shadow: 4px 5px 0 #315f84; }
+/* The empty result panel reads as a blank comic frame waiting to be drawn */
+.demo-start-hint::before { content: ""; position: absolute; inset: 14px; border: 2px dashed #9fb2c2; border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px; }
+.demo-start-hint strong, .has-edit-timeline .demo-start-hint strong { font: 700 17px/1.4 var(--comic); color: var(--ink-line); }
+.demo-source-play { border: 2px solid #fff; background: var(--ink-line); box-shadow: 2px 2px 0 rgba(0, 0, 0, .28); }
+.demo-return, .demo-pending, .demo-preview-label { font-family: var(--comic); }
+.demo-return { border: 2px solid var(--ink-line); border-radius: var(--wobble-a); color: var(--ink-line); box-shadow: 2px 2px 0 var(--ink-line); }
+
+/* Controls: chunky sticker buttons */
+.demo-edit-label, .has-edit-timeline .demo-edit-label, .demo-edit-time label, .demo-slider-heading label,
+.has-edit-timeline.parameter-demo .demo-slider-heading label, .demo-field-label { color: var(--ink-line); font: 700 15px/1.5 var(--comic); }
+.demo-edit-time output, .demo-slider-heading output { font-family: var(--comic); font-weight: 700; }
+.demo-mode, .demo-object { border: 2px solid var(--ink-line); border-radius: var(--wobble-a); background: #fff; color: var(--ink-line); font-family: var(--comic); font-weight: 700; box-shadow: 2.5px 3px 0 var(--ink-line); }
+.demo-mode:nth-of-type(even), .demo-object:nth-of-type(even) { border-radius: var(--wobble-b); }
+.has-edit-timeline .demo-mode { padding-inline: 15px; }
+.demo-mode:hover:not(:disabled), .demo-object:hover { border-color: var(--ink-line); background: #eaf3fa; }
+.demo-mode[aria-pressed="true"], .demo-mode[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--ink-line); background: #315f84; color: #fff; box-shadow: 1px 1px 0 var(--ink-line); translate: 1.5px 2px; }
+.demo-object[aria-pressed="true"], .demo-object[aria-pressed="true"]:hover { border-color: var(--ink-line); background: #bcd6ea; color: var(--ink-line); box-shadow: 1px 1px 0 var(--ink-line); translate: 1.5px 2px; }
+
+/* Sliders: an outlined track and a round yellow knob */
+.demo-range { height: 11px; border: 2px solid var(--ink-line); border-radius: 999px; }
+.demo-range::-webkit-slider-thumb { width: 22px; height: 22px; border: 2.5px solid var(--ink-line); background: var(--pop); box-shadow: 1.5px 2px 0 var(--ink-line); }
+.demo-range::-moz-range-thumb { width: 17px; height: 17px; border: 2.5px solid var(--ink-line); background: var(--pop); box-shadow: 1.5px 2px 0 var(--ink-line); }
+.demo-edit-stops { top: calc(100% + 8px); }
+.demo-edit-stops button, .demo-ticks button { font-family: var(--comic); font-size: 11px; }
+.demo-timeline { height: 7px; border: 1.5px solid var(--ink-line); border-radius: 999px; background: #fff; }
+.demo-timeline::-webkit-slider-thumb { width: 15px; height: 15px; border: 2px solid var(--ink-line); background: #bcd6ea; }
+.demo-timeline::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid var(--ink-line); background: #bcd6ea; }
+.demo-time { font-family: var(--comic); font-size: 11.5px; color: #5a6a79; }
+
+/* Play: the one loud button */
+.demo-controls > .demo-play { border: 2.5px solid var(--ink-line); border-radius: var(--wobble-b); background: #315f84; color: #fff; font-family: var(--comic); font-weight: 700; box-shadow: 4px 5px 0 var(--ink-line); }
+.demo-controls > .demo-play:hover:not(:disabled) { background: #3b6f99; }
+.demo-controls > .demo-play:disabled { border: 2.5px dashed #aab8c5; background: #f2f5f8; color: #8c98a5; box-shadow: none; }
+.demo-reset { width: 28px; height: 28px; padding: 3px; border: 2px solid var(--ink-line); border-radius: 50%; background: #fff; color: var(--ink-line); box-shadow: 2px 2px 0 var(--ink-line); }
+.demo-reset:hover { background: var(--pop); color: var(--ink-line); }
+
+@media (max-width: 640px) {
+  .demo-scenes { gap: 7px; padding: 9px; }
+  .demo-scene-tab strong { font-size: 13px; }
+  .demo-steps { font-size: 13px; }
+  .demo-steps li::before { width: 24px; height: 24px; }
+  .demo-shell { box-shadow: 5px 6px 0 #315f84; }
+}

@@ -1,0 +1,4257 @@
+{
+  "controls": {
+    "velocity": {
+      "label": "Velocity",
+      "hint": "Scale the selected object’s velocity at the selected time.",
+      "defaultIndex": 1,
+      "steps": [
+        {
+          "id": "1",
+          "value": 1,
+          "label": "1×"
+        },
+        {
+          "id": "2",
+          "value": 2,
+          "label": "2×"
+        }
+      ]
+    },
+    "friction": {
+      "label": "Friction",
+      "hint": "Choose the object's friction coefficient.",
+      "defaultIndex": 2,
+      "steps": [
+        {
+          "id": "0",
+          "value": 0,
+          "label": "0.0"
+        },
+        {
+          "id": "0.2",
+          "value": 0.2,
+          "label": "0.2"
+        },
+        {
+          "id": "0.4",
+          "value": 0.4,
+          "label": "0.4"
+        },
+        {
+          "id": "0.6",
+          "value": 0.6,
+          "label": "0.6"
+        },
+        {
+          "id": "0.8",
+          "value": 0.8,
+          "label": "0.8"
+        }
+      ]
+    },
+    "restitution": {
+      "label": "Restitution",
+      "hint": "Scale the selected object’s coefficient of restitution.",
+      "defaultIndex": 1,
+      "steps": [
+        {
+          "id": "1",
+          "value": 1,
+          "label": "1×"
+        },
+        {
+          "id": "2",
+          "value": 2,
+          "label": "2×"
+        }
+      ]
+    },
+    "insert": {
+      "label": "Insertion position",
+      "hint": "Move the new object along the highlighted path.",
+      "defaultIndex": 2,
+      "steps": [
+        {
+          "id": "1-6",
+          "value": 0.1666666667,
+          "label": "1/6"
+        },
+        {
+          "id": "1-3",
+          "value": 0.3333333333,
+          "label": "1/3"
+        },
+        {
+          "id": "1-2",
+          "value": 0.5,
+          "label": "1/2",
+          "name": "Center"
+        },
+        {
+          "id": "2-3",
+          "value": 0.6666666667,
+          "label": "2/3"
+        },
+        {
+          "id": "5-6",
+          "value": 0.8333333333,
+          "label": "5/6"
+        }
+      ]
+    },
+    "mass": {
+      "label": "Mass",
+      "hint": "Increase the selected domino's mass to 10 times its original value.",
+      "defaultIndex": 0,
+      "steps": [
+        {
+          "id": "10",
+          "value": 10,
+          "label": "10×"
+        }
+      ]
+    },
+    "gravity": {
+      "label": "Gravity",
+      "hint": "Scale gravity for the entire scene.",
+      "defaultIndex": 0,
+      "steps": [
+        {
+          "id": "0.5",
+          "value": 0.5,
+          "label": "0.5×"
+        },
+        {
+          "id": "1",
+          "value": 1,
+          "label": "1×"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "domino",
+      "title": "Three dominoes",
+      "subtitle": "Remove or add mass",
+      "defaultMode": "remove",
+      "source": {
+        "video": "assets/videos/interactive/domino/source.mp4",
+        "poster": "assets/images/interactive/domino/source.jpg",
+        "editTime": 0,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "frameCount": 81
+      },
+      "editTimeline": {
+        "defaultFrame": 1,
+        "frames": [
+          1,
+          19,
+          25,
+          31,
+          37,
+          55
+        ]
+      },
+      "objects": [
+        {
+          "id": "domino-1",
+          "label": "First domino",
+          "number": 1,
+          "shape": "block",
+          "color": "amber",
+          "x": 0.34921875,
+          "y": 0.4611111111111111,
+          "w": 0.1171875,
+          "h": 0.41666666666666663,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.325,
+                  0.275
+                ],
+                [
+                  0.38125,
+                  0.241667
+                ],
+                [
+                  0.407813,
+                  0.255556
+                ],
+                [
+                  0.370312,
+                  0.625
+                ],
+                [
+                  0.31875,
+                  0.669444
+                ],
+                [
+                  0.290625,
+                  0.65
+                ]
+              ]
+            },
+            {
+              "frame": 13,
+              "polygon": [
+                [
+                  0.342187,
+                  0.280556
+                ],
+                [
+                  0.395313,
+                  0.25
+                ],
+                [
+                  0.423438,
+                  0.263889
+                ],
+                [
+                  0.376563,
+                  0.625
+                ],
+                [
+                  0.320312,
+                  0.669444
+                ],
+                [
+                  0.290625,
+                  0.65
+                ]
+              ]
+            },
+            {
+              "frame": 25,
+              "polygon": [
+                [
+                  0.414062,
+                  0.341667
+                ],
+                [
+                  0.440625,
+                  0.319444
+                ],
+                [
+                  0.4375,
+                  0.408333
+                ],
+                [
+                  0.359375,
+                  0.622222
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.3,
+                  0.638889
+                ]
+              ]
+            },
+            {
+              "frame": 31,
+              "polygon": [
+                [
+                  0.435937,
+                  0.408333
+                ],
+                [
+                  0.484375,
+                  0.366667
+                ],
+                [
+                  0.471875,
+                  0.452778
+                ],
+                [
+                  0.360938,
+                  0.630556
+                ],
+                [
+                  0.320312,
+                  0.669444
+                ],
+                [
+                  0.301563,
+                  0.627778
+                ]
+              ]
+            },
+            {
+              "frame": 37,
+              "polygon": [
+                [
+                  0.492188,
+                  0.444444
+                ],
+                [
+                  0.523438,
+                  0.416667
+                ],
+                [
+                  0.510938,
+                  0.494444
+                ],
+                [
+                  0.35,
+                  0.65
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.30625,
+                  0.625
+                ]
+              ]
+            },
+            {
+              "frame": 43,
+              "polygon": [
+                [
+                  0.503125,
+                  0.5
+                ],
+                [
+                  0.545312,
+                  0.458333
+                ],
+                [
+                  0.557813,
+                  0.513889
+                ],
+                [
+                  0.509375,
+                  0.55
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.310937,
+                  0.625
+                ]
+              ]
+            },
+            {
+              "frame": 49,
+              "polygon": [
+                [
+                  0.35625,
+                  0.575
+                ],
+                [
+                  0.557813,
+                  0.519444
+                ],
+                [
+                  0.56875,
+                  0.588889
+                ],
+                [
+                  0.517188,
+                  0.633333
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.314063,
+                  0.619444
+                ]
+              ]
+            },
+            {
+              "frame": 55,
+              "polygon": [
+                [
+                  0.35625,
+                  0.575
+                ],
+                [
+                  0.557813,
+                  0.519444
+                ],
+                [
+                  0.56875,
+                  0.588889
+                ],
+                [
+                  0.517188,
+                  0.633333
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.314063,
+                  0.619444
+                ]
+              ]
+            },
+            {
+              "frame": 61,
+              "polygon": [
+                [
+                  0.35625,
+                  0.575
+                ],
+                [
+                  0.557813,
+                  0.519444
+                ],
+                [
+                  0.56875,
+                  0.588889
+                ],
+                [
+                  0.517188,
+                  0.633333
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.314063,
+                  0.619444
+                ]
+              ]
+            },
+            {
+              "frame": 81,
+              "polygon": [
+                [
+                  0.35625,
+                  0.575
+                ],
+                [
+                  0.557813,
+                  0.519444
+                ],
+                [
+                  0.56875,
+                  0.588889
+                ],
+                [
+                  0.517188,
+                  0.633333
+                ],
+                [
+                  0.323437,
+                  0.669444
+                ],
+                [
+                  0.314063,
+                  0.619444
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "domino-2",
+          "label": "Second domino",
+          "number": 2,
+          "shape": "block",
+          "color": "amber",
+          "x": 0.46640625,
+          "y": 0.48333333333333334,
+          "w": 0.07968749999999997,
+          "h": 0.4555555555555556,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.425,
+                  0.294444
+                ],
+                [
+                  0.48125,
+                  0.258333
+                ],
+                [
+                  0.504687,
+                  0.261111
+                ],
+                [
+                  0.504687,
+                  0.661111
+                ],
+                [
+                  0.457813,
+                  0.705556
+                ],
+                [
+                  0.428125,
+                  0.694444
+                ]
+              ]
+            },
+            {
+              "frame": 13,
+              "polygon": [
+                [
+                  0.425,
+                  0.294444
+                ],
+                [
+                  0.48125,
+                  0.258333
+                ],
+                [
+                  0.504687,
+                  0.261111
+                ],
+                [
+                  0.504687,
+                  0.661111
+                ],
+                [
+                  0.457813,
+                  0.705556
+                ],
+                [
+                  0.428125,
+                  0.694444
+                ]
+              ]
+            },
+            {
+              "frame": 25,
+              "polygon": [
+                [
+                  0.44375,
+                  0.3
+                ],
+                [
+                  0.495312,
+                  0.258333
+                ],
+                [
+                  0.523438,
+                  0.266667
+                ],
+                [
+                  0.507812,
+                  0.661111
+                ],
+                [
+                  0.457813,
+                  0.705556
+                ],
+                [
+                  0.428125,
+                  0.694444
+                ]
+              ]
+            },
+            {
+              "frame": 31,
+              "polygon": [
+                [
+                  0.498437,
+                  0.305556
+                ],
+                [
+                  0.540625,
+                  0.275
+                ],
+                [
+                  0.56875,
+                  0.288889
+                ],
+                [
+                  0.509375,
+                  0.663889
+                ],
+                [
+                  0.459375,
+                  0.705556
+                ],
+                [
+                  0.43125,
+                  0.680556
+                ]
+              ]
+            },
+            {
+              "frame": 37,
+              "polygon": [
+                [
+                  0.55,
+                  0.355556
+                ],
+                [
+                  0.5875,
+                  0.322222
+                ],
+                [
+                  0.607812,
+                  0.338889
+                ],
+                [
+                  0.503125,
+                  0.661111
+                ],
+                [
+                  0.4625,
+                  0.705556
+                ],
+                [
+                  0.440625,
+                  0.672222
+                ]
+              ]
+            },
+            {
+              "frame": 43,
+              "polygon": [
+                [
+                  0.617188,
+                  0.438889
+                ],
+                [
+                  0.654687,
+                  0.391667
+                ],
+                [
+                  0.673438,
+                  0.430556
+                ],
+                [
+                  0.489063,
+                  0.691667
+                ],
+                [
+                  0.4625,
+                  0.705556
+                ],
+                [
+                  0.445312,
+                  0.666667
+                ]
+              ]
+            },
+            {
+              "frame": 49,
+              "polygon": [
+                [
+                  0.514062,
+                  0.605556
+                ],
+                [
+                  0.70625,
+                  0.547222
+                ],
+                [
+                  0.71875,
+                  0.6
+                ],
+                [
+                  0.667188,
+                  0.666667
+                ],
+                [
+                  0.467187,
+                  0.705556
+                ],
+                [
+                  0.459375,
+                  0.652778
+                ]
+              ]
+            },
+            {
+              "frame": 55,
+              "polygon": [
+                [
+                  0.510938,
+                  0.608333
+                ],
+                [
+                  0.7125,
+                  0.544444
+                ],
+                [
+                  0.725,
+                  0.602778
+                ],
+                [
+                  0.673438,
+                  0.669444
+                ],
+                [
+                  0.475,
+                  0.705556
+                ],
+                [
+                  0.460938,
+                  0.658333
+                ]
+              ]
+            },
+            {
+              "frame": 61,
+              "polygon": [
+                [
+                  0.510938,
+                  0.608333
+                ],
+                [
+                  0.7125,
+                  0.544444
+                ],
+                [
+                  0.725,
+                  0.602778
+                ],
+                [
+                  0.673438,
+                  0.669444
+                ],
+                [
+                  0.475,
+                  0.705556
+                ],
+                [
+                  0.460938,
+                  0.658333
+                ]
+              ]
+            },
+            {
+              "frame": 81,
+              "polygon": [
+                [
+                  0.510938,
+                  0.608333
+                ],
+                [
+                  0.7125,
+                  0.544444
+                ],
+                [
+                  0.725,
+                  0.602778
+                ],
+                [
+                  0.673438,
+                  0.669444
+                ],
+                [
+                  0.475,
+                  0.705556
+                ],
+                [
+                  0.460938,
+                  0.658333
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "domino-3",
+          "label": "Third domino",
+          "number": 3,
+          "shape": "block",
+          "color": "amber",
+          "x": 0.59140625,
+          "y": 0.5125,
+          "w": 0.08281249999999996,
+          "h": 0.475,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.554688,
+                  0.311111
+                ],
+                [
+                  0.604688,
+                  0.272222
+                ],
+                [
+                  0.63125,
+                  0.280556
+                ],
+                [
+                  0.626563,
+                  0.697222
+                ],
+                [
+                  0.584375,
+                  0.738889
+                ],
+                [
+                  0.553125,
+                  0.727778
+                ]
+              ]
+            },
+            {
+              "frame": 13,
+              "polygon": [
+                [
+                  0.554688,
+                  0.311111
+                ],
+                [
+                  0.604688,
+                  0.272222
+                ],
+                [
+                  0.63125,
+                  0.280556
+                ],
+                [
+                  0.626563,
+                  0.697222
+                ],
+                [
+                  0.584375,
+                  0.738889
+                ],
+                [
+                  0.553125,
+                  0.727778
+                ]
+              ]
+            },
+            {
+              "frame": 25,
+              "polygon": [
+                [
+                  0.554688,
+                  0.311111
+                ],
+                [
+                  0.604688,
+                  0.272222
+                ],
+                [
+                  0.63125,
+                  0.280556
+                ],
+                [
+                  0.626563,
+                  0.697222
+                ],
+                [
+                  0.584375,
+                  0.738889
+                ],
+                [
+                  0.553125,
+                  0.727778
+                ]
+              ]
+            },
+            {
+              "frame": 31,
+              "polygon": [
+                [
+                  0.554688,
+                  0.311111
+                ],
+                [
+                  0.604688,
+                  0.272222
+                ],
+                [
+                  0.63125,
+                  0.280556
+                ],
+                [
+                  0.626563,
+                  0.697222
+                ],
+                [
+                  0.584375,
+                  0.738889
+                ],
+                [
+                  0.553125,
+                  0.727778
+                ]
+              ]
+            },
+            {
+              "frame": 37,
+              "polygon": [
+                [
+                  0.585938,
+                  0.327778
+                ],
+                [
+                  0.634375,
+                  0.277778
+                ],
+                [
+                  0.664062,
+                  0.288889
+                ],
+                [
+                  0.63125,
+                  0.686111
+                ],
+                [
+                  0.582812,
+                  0.738889
+                ],
+                [
+                  0.55625,
+                  0.722222
+                ]
+              ]
+            },
+            {
+              "frame": 43,
+              "polygon": [
+                [
+                  0.689063,
+                  0.366667
+                ],
+                [
+                  0.721875,
+                  0.325
+                ],
+                [
+                  0.75,
+                  0.358333
+                ],
+                [
+                  0.617188,
+                  0.697222
+                ],
+                [
+                  0.590625,
+                  0.738889
+                ],
+                [
+                  0.564063,
+                  0.705556
+                ]
+              ]
+            },
+            {
+              "frame": 49,
+              "polygon": [
+                [
+                  0.64375,
+                  0.622222
+                ],
+                [
+                  0.848437,
+                  0.616667
+                ],
+                [
+                  0.857812,
+                  0.675
+                ],
+                [
+                  0.840625,
+                  0.741667
+                ],
+                [
+                  0.590625,
+                  0.747222
+                ],
+                [
+                  0.585938,
+                  0.683333
+                ]
+              ]
+            },
+            {
+              "frame": 55,
+              "polygon": [
+                [
+                  0.65,
+                  0.65
+                ],
+                [
+                  0.860938,
+                  0.683333
+                ],
+                [
+                  0.860938,
+                  0.744444
+                ],
+                [
+                  0.832812,
+                  0.791667
+                ],
+                [
+                  0.592187,
+                  0.75
+                ],
+                [
+                  0.592187,
+                  0.688889
+                ]
+              ]
+            },
+            {
+              "frame": 61,
+              "polygon": [
+                [
+                  0.65,
+                  0.65
+                ],
+                [
+                  0.860938,
+                  0.683333
+                ],
+                [
+                  0.860938,
+                  0.744444
+                ],
+                [
+                  0.832812,
+                  0.791667
+                ],
+                [
+                  0.592187,
+                  0.75
+                ],
+                [
+                  0.592187,
+                  0.688889
+                ]
+              ]
+            },
+            {
+              "frame": 81,
+              "polygon": [
+                [
+                  0.65,
+                  0.65
+                ],
+                [
+                  0.860938,
+                  0.683333
+                ],
+                [
+                  0.860938,
+                  0.744444
+                ],
+                [
+                  0.832812,
+                  0.791667
+                ],
+                [
+                  0.592187,
+                  0.75
+                ],
+                [
+                  0.592187,
+                  0.688889
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "remove:domino-1:frame-1": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-first-frame-1.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-first-frame-1.jpg",
+          "caseId": "remove_first_f1"
+        },
+        "remove:domino-2:frame-1": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-second-frame-1.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-second-frame-1.jpg",
+          "caseId": "remove_second_f1"
+        },
+        "remove:domino-3:frame-1": {
+          "video": "assets/videos/interactive/domino/dense-20260928/remove-third-frame-1.mp4",
+          "poster": "assets/images/interactive/domino/dense-20260928/remove-third-frame-1.jpg",
+          "caseId": "remove_third_f1"
+        },
+        "remove:domino-1:frame-19": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-first-frame-19.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-first-frame-19.jpg",
+          "caseId": "remove_first_f19"
+        },
+        "remove:domino-2:frame-19": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-second-frame-19.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-second-frame-19.jpg",
+          "caseId": "remove_second_f19"
+        },
+        "remove:domino-3:frame-19": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-third-frame-19.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-third-frame-19.jpg",
+          "caseId": "remove_third_f19"
+        },
+        "remove:domino-1:frame-25": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-first-frame-25.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-first-frame-25.jpg",
+          "caseId": "remove_first_f25"
+        },
+        "remove:domino-2:frame-25": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-second-frame-25.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-second-frame-25.jpg",
+          "caseId": "remove_second_f25"
+        },
+        "remove:domino-3:frame-25": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-third-frame-25.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-third-frame-25.jpg",
+          "caseId": "remove_third_f25"
+        },
+        "remove:domino-1:frame-31": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-first-frame-31.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-first-frame-31.jpg",
+          "caseId": "remove_first_f31"
+        },
+        "remove:domino-2:frame-31": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-second-frame-31.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-second-frame-31.jpg",
+          "caseId": "remove_second_f31"
+        },
+        "remove:domino-3:frame-31": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-third-frame-31.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-third-frame-31.jpg",
+          "caseId": "remove_third_f31"
+        },
+        "remove:domino-1:frame-37": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-first-frame-37.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-first-frame-37.jpg",
+          "caseId": "remove_first_f37"
+        },
+        "remove:domino-2:frame-37": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-second-frame-37.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-second-frame-37.jpg",
+          "caseId": "remove_second_f37"
+        },
+        "remove:domino-3:frame-37": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-third-frame-37.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-third-frame-37.jpg",
+          "caseId": "remove_third_f37"
+        },
+        "remove:domino-1:frame-55": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-first-frame-55.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-first-frame-55.jpg",
+          "caseId": "remove_first_f55"
+        },
+        "remove:domino-2:frame-55": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-second-frame-55.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-second-frame-55.jpg",
+          "caseId": "remove_second_f55"
+        },
+        "remove:domino-3:frame-55": {
+          "video": "assets/videos/interactive/domino/delete18-20260927/remove-third-frame-55.mp4",
+          "poster": "assets/images/interactive/domino/delete18-20260927/remove-third-frame-55.jpg",
+          "caseId": "remove_third_f55"
+        },
+        "mass:domino-2:10:frame-1": {
+          "video": "assets/videos/interactive/domino/second-mass-10x-frame-1.mp4",
+          "poster": "assets/images/interactive/domino/second-mass-10x-frame-1.jpg",
+          "caseId": "second_mass_x10",
+          "catalogItem": "classic/domino/second_mass_x10__gt_v1"
+        },
+        "mass:domino-1:10:frame-1": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/first-mass-10x-frame-1.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/first-mass-10x-frame-1.jpg",
+          "caseId": "mass_first_f1"
+        },
+        "mass:domino-1:10:frame-19": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/first-mass-10x-frame-19.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/first-mass-10x-frame-19.jpg",
+          "caseId": "mass_first_f19"
+        },
+        "mass:domino-1:10:frame-25": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/first-mass-10x-frame-25.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/first-mass-10x-frame-25.jpg",
+          "caseId": "mass_first_f25"
+        },
+        "mass:domino-1:10:frame-31": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/first-mass-10x-frame-31.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/first-mass-10x-frame-31.jpg",
+          "caseId": "mass_first_f31"
+        },
+        "mass:domino-1:10:frame-37": {
+          "video": "assets/videos/interactive/domino/mass-dense-20260928/first-mass-10x-frame-37.mp4",
+          "poster": "assets/images/interactive/domino/mass-dense-20260928/first-mass-10x-frame-37.jpg",
+          "caseId": "mass_first_f37"
+        },
+        "mass:domino-1:10:frame-55": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/first-mass-10x-frame-55.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/first-mass-10x-frame-55.jpg",
+          "caseId": "mass_first_f55"
+        },
+        "mass:domino-2:10:frame-19": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/second-mass-10x-frame-19.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/second-mass-10x-frame-19.jpg",
+          "caseId": "mass_second_f19"
+        },
+        "mass:domino-2:10:frame-25": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/second-mass-10x-frame-25.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/second-mass-10x-frame-25.jpg",
+          "caseId": "mass_second_f25"
+        },
+        "mass:domino-2:10:frame-31": {
+          "video": "assets/videos/interactive/domino/mass-from0-20260928/second-mass-10x-frame-31.mp4",
+          "poster": "assets/images/interactive/domino/mass-from0-20260928/second-mass-10x-frame-31.jpg",
+          "caseId": "mass_second_f31"
+        },
+        "mass:domino-2:10:frame-37": {
+          "video": "assets/videos/interactive/domino/mass-from0-20260928/second-mass-10x-frame-37.mp4",
+          "poster": "assets/images/interactive/domino/mass-from0-20260928/second-mass-10x-frame-37.jpg",
+          "caseId": "mass_second_f37"
+        },
+        "mass:domino-2:10:frame-55": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/second-mass-10x-frame-55.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/second-mass-10x-frame-55.jpg",
+          "caseId": "mass_second_f55"
+        },
+        "mass:domino-3:10:frame-1": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/third-mass-10x-frame-1.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/third-mass-10x-frame-1.jpg",
+          "caseId": "mass_third_f1"
+        },
+        "mass:domino-3:10:frame-19": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/third-mass-10x-frame-19.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/third-mass-10x-frame-19.jpg",
+          "caseId": "mass_third_f19"
+        },
+        "mass:domino-3:10:frame-25": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/third-mass-10x-frame-25.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/third-mass-10x-frame-25.jpg",
+          "caseId": "mass_third_f25"
+        },
+        "mass:domino-3:10:frame-31": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/third-mass-10x-frame-31.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/third-mass-10x-frame-31.jpg",
+          "caseId": "mass_third_f31"
+        },
+        "mass:domino-3:10:frame-37": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/third-mass-10x-frame-37.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/third-mass-10x-frame-37.jpg",
+          "caseId": "mass_third_f37"
+        },
+        "mass:domino-3:10:frame-55": {
+          "video": "assets/videos/interactive/domino/mass18-20260927/third-mass-10x-frame-55.mp4",
+          "poster": "assets/images/interactive/domino/mass18-20260927/third-mass-10x-frame-55.jpg",
+          "caseId": "mass_third_f55"
+        }
+      },
+      "presets": [
+        {
+          "label": "First · remove · 0.00 s",
+          "mode": "remove",
+          "objectId": "domino-1",
+          "stepIndex": 0,
+          "editFrame": 1
+        },
+        {
+          "label": "Second · remove · 0.00 s",
+          "mode": "remove",
+          "objectId": "domino-2",
+          "stepIndex": 0,
+          "editFrame": 1
+        },
+        {
+          "label": "First · remove · 1.00 s",
+          "mode": "remove",
+          "objectId": "domino-1",
+          "stepIndex": 0,
+          "editFrame": 25
+        },
+        {
+          "label": "Second · mass ×10 · 0.00 s",
+          "mode": "mass",
+          "objectId": "domino-2",
+          "stepIndex": 0,
+          "editFrame": 1
+        }
+      ]
+    },
+    {
+      "id": "football",
+      "title": "Ball & block",
+      "subtitle": "Velocity, restitution & gravity",
+      "defaultMode": "velocity",
+      "parameterDemo": true,
+      "globalEdits": [
+        "gravity"
+      ],
+      "source": {
+        "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+        "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg",
+        "editTime": 0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "frameCount": 67
+      },
+      "objects": [
+        {
+          "id": "football",
+          "label": "Ball",
+          "shape": "sphere",
+          "color": "slate",
+          "x": 0.466,
+          "y": 0.09,
+          "w": 0.13,
+          "h": 0.23,
+          "edits": [
+            "velocity",
+            "restitution",
+            "remove"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.423438,
+                  0
+                ],
+                [
+                  0.417134,
+                  0.012596
+                ],
+                [
+                  0.411611,
+                  0.026581
+                ],
+                [
+                  0.407193,
+                  0.041379
+                ],
+                [
+                  0.404688,
+                  0.057586
+                ],
+                [
+                  0.403125,
+                  0.074487
+                ],
+                [
+                  0.403125,
+                  0.091388
+                ],
+                [
+                  0.404118,
+                  0.108709
+                ],
+                [
+                  0.407031,
+                  0.124615
+                ],
+                [
+                  0.410938,
+                  0.139791
+                ],
+                [
+                  0.415714,
+                  0.154325
+                ],
+                [
+                  0.42257,
+                  0.166514
+                ],
+                [
+                  0.430208,
+                  0.177314
+                ],
+                [
+                  0.438303,
+                  0.186151
+                ],
+                [
+                  0.446856,
+                  0.193022
+                ],
+                [
+                  0.456356,
+                  0.195833
+                ],
+                [
+                  0.466186,
+                  0.197222
+                ],
+                [
+                  0.475693,
+                  0.197222
+                ],
+                [
+                  0.484876,
+                  0.193056
+                ],
+                [
+                  0.493511,
+                  0.186536
+                ],
+                [
+                  0.501301,
+                  0.176389
+                ],
+                [
+                  0.508463,
+                  0.16551
+                ],
+                [
+                  0.514767,
+                  0.152914
+                ],
+                [
+                  0.52029,
+                  0.138929
+                ],
+                [
+                  0.523603,
+                  0.123317
+                ],
+                [
+                  0.525811,
+                  0.106892
+                ],
+                [
+                  0.526914,
+                  0.089652
+                ],
+                [
+                  0.526562,
+                  0.072492
+                ],
+                [
+                  0.525,
+                  0.055591
+                ],
+                [
+                  0.521875,
+                  0.039841
+                ],
+                [
+                  0.517283,
+                  0.02517
+                ],
+                [
+                  0.511761,
+                  0.011185
+                ],
+                [
+                  0.50467,
+                  0
+                ],
+                [
+                  0.494516,
+                  0
+                ],
+                [
+                  0.484362,
+                  0
+                ],
+                [
+                  0.474208,
+                  0
+                ],
+                [
+                  0.464054,
+                  0
+                ],
+                [
+                  0.4539,
+                  0
+                ],
+                [
+                  0.443746,
+                  0
+                ],
+                [
+                  0.433592,
+                  0
+                ]
+              ]
+            },
+            {
+              "frame": 7,
+              "polygon": [
+                [
+                  0.465625,
+                  0.093056
+                ],
+                [
+                  0.456748,
+                  0.098611
+                ],
+                [
+                  0.448036,
+                  0.10488
+                ],
+                [
+                  0.440386,
+                  0.115703
+                ],
+                [
+                  0.433517,
+                  0.127914
+                ],
+                [
+                  0.427753,
+                  0.140939
+                ],
+                [
+                  0.42277,
+                  0.155354
+                ],
+                [
+                  0.419531,
+                  0.171052
+                ],
+                [
+                  0.417224,
+                  0.187436
+                ],
+                [
+                  0.416406,
+                  0.204918
+                ],
+                [
+                  0.417969,
+                  0.22185
+                ],
+                [
+                  0.420312,
+                  0.238208
+                ],
+                [
+                  0.42392,
+                  0.253635
+                ],
+                [
+                  0.429455,
+                  0.267642
+                ],
+                [
+                  0.436095,
+                  0.280836
+                ],
+                [
+                  0.443745,
+                  0.291659
+                ],
+                [
+                  0.452082,
+                  0.299535
+                ],
+                [
+                  0.460851,
+                  0.305556
+                ],
+                [
+                  0.470052,
+                  0.309722
+                ],
+                [
+                  0.479901,
+                  0.311111
+                ],
+                [
+                  0.489749,
+                  0.309722
+                ],
+                [
+                  0.49895,
+                  0.305556
+                ],
+                [
+                  0.507365,
+                  0.298017
+                ],
+                [
+                  0.515245,
+                  0.288176
+                ],
+                [
+                  0.522656,
+                  0.277178
+                ],
+                [
+                  0.528906,
+                  0.263697
+                ],
+                [
+                  0.533594,
+                  0.249065
+                ],
+                [
+                  0.536719,
+                  0.233283
+                ],
+                [
+                  0.538281,
+                  0.21635
+                ],
+                [
+                  0.539062,
+                  0.198842
+                ],
+                [
+                  0.538281,
+                  0.181334
+                ],
+                [
+                  0.535938,
+                  0.164977
+                ],
+                [
+                  0.532031,
+                  0.14977
+                ],
+                [
+                  0.526957,
+                  0.135423
+                ],
+                [
+                  0.519764,
+                  0.122636
+                ],
+                [
+                  0.512114,
+                  0.111814
+                ],
+                [
+                  0.503777,
+                  0.103937
+                ],
+                [
+                  0.494846,
+                  0.098611
+                ],
+                [
+                  0.485731,
+                  0.094077
+                ],
+                [
+                  0.475797,
+                  0.093056
+                ]
+              ]
+            },
+            {
+              "frame": 19,
+              "polygon": [
+                [
+                  0.486719,
+                  0.290278
+                ],
+                [
+                  0.478018,
+                  0.295833
+                ],
+                [
+                  0.469838,
+                  0.303621
+                ],
+                [
+                  0.461856,
+                  0.312257
+                ],
+                [
+                  0.454688,
+                  0.32312
+                ],
+                [
+                  0.448438,
+                  0.335472
+                ],
+                [
+                  0.44375,
+                  0.349789
+                ],
+                [
+                  0.440081,
+                  0.364855
+                ],
+                [
+                  0.4375,
+                  0.380723
+                ],
+                [
+                  0.4375,
+                  0.398491
+                ],
+                [
+                  0.438443,
+                  0.415565
+                ],
+                [
+                  0.441091,
+                  0.431384
+                ],
+                [
+                  0.444531,
+                  0.446619
+                ],
+                [
+                  0.449149,
+                  0.460987
+                ],
+                [
+                  0.45534,
+                  0.473383
+                ],
+                [
+                  0.462636,
+                  0.484965
+                ],
+                [
+                  0.470848,
+                  0.492618
+                ],
+                [
+                  0.479446,
+                  0.498611
+                ],
+                [
+                  0.48847,
+                  0.502778
+                ],
+                [
+                  0.498141,
+                  0.504167
+                ],
+                [
+                  0.508136,
+                  0.504167
+                ],
+                [
+                  0.517397,
+                  0.501017
+                ],
+                [
+                  0.525608,
+                  0.493363
+                ],
+                [
+                  0.53359,
+                  0.484722
+                ],
+                [
+                  0.540658,
+                  0.472163
+                ],
+                [
+                  0.546875,
+                  0.458972
+                ],
+                [
+                  0.552031,
+                  0.445001
+                ],
+                [
+                  0.555231,
+                  0.429589
+                ],
+                [
+                  0.557812,
+                  0.413721
+                ],
+                [
+                  0.557812,
+                  0.395953
+                ],
+                [
+                  0.557031,
+                  0.37876
+                ],
+                [
+                  0.554688,
+                  0.362717
+                ],
+                [
+                  0.551021,
+                  0.347649
+                ],
+                [
+                  0.545611,
+                  0.333864
+                ],
+                [
+                  0.539649,
+                  0.320486
+                ],
+                [
+                  0.532124,
+                  0.309886
+                ],
+                [
+                  0.523912,
+                  0.302233
+                ],
+                [
+                  0.515409,
+                  0.295833
+                ],
+                [
+                  0.506345,
+                  0.291836
+                ],
+                [
+                  0.496713,
+                  0.290278
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "block",
+          "label": "Wooden block",
+          "shape": "block",
+          "color": "amber",
+          "x": 0.511,
+          "y": 0.669,
+          "w": 0.19,
+          "h": 0.29,
+          "edits": [
+            "remove",
+            "restitution",
+            "velocity"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.477344,
+                  0.523611
+                ],
+                [
+                  0.462616,
+                  0.527778
+                ],
+                [
+                  0.449421,
+                  0.538529
+                ],
+                [
+                  0.436032,
+                  0.548443
+                ],
+                [
+                  0.422872,
+                  0.559339
+                ],
+                [
+                  0.417969,
+                  0.58201
+                ],
+                [
+                  0.4186,
+                  0.609455
+                ],
+                [
+                  0.41875,
+                  0.634952
+                ],
+                [
+                  0.41875,
+                  0.662862
+                ],
+                [
+                  0.41875,
+                  0.690771
+                ],
+                [
+                  0.419531,
+                  0.718105
+                ],
+                [
+                  0.420708,
+                  0.745148
+                ],
+                [
+                  0.428857,
+                  0.763802
+                ],
+                [
+                  0.443565,
+                  0.768056
+                ],
+                [
+                  0.457695,
+                  0.774791
+                ],
+                [
+                  0.472051,
+                  0.780556
+                ],
+                [
+                  0.486455,
+                  0.786111
+                ],
+                [
+                  0.50086,
+                  0.791667
+                ],
+                [
+                  0.515264,
+                  0.797222
+                ],
+                [
+                  0.529669,
+                  0.802778
+                ],
+                [
+                  0.544074,
+                  0.808333
+                ],
+                [
+                  0.558741,
+                  0.809461
+                ],
+                [
+                  0.570986,
+                  0.794636
+                ],
+                [
+                  0.583081,
+                  0.779167
+                ],
+                [
+                  0.595476,
+                  0.764987
+                ],
+                [
+                  0.6,
+                  0.74041
+                ],
+                [
+                  0.600781,
+                  0.713076
+                ],
+                [
+                  0.600781,
+                  0.685166
+                ],
+                [
+                  0.600781,
+                  0.657257
+                ],
+                [
+                  0.601562,
+                  0.631073
+                ],
+                [
+                  0.601562,
+                  0.603164
+                ],
+                [
+                  0.601562,
+                  0.575255
+                ],
+                [
+                  0.593875,
+                  0.556944
+                ],
+                [
+                  0.579147,
+                  0.552778
+                ],
+                [
+                  0.564742,
+                  0.547222
+                ],
+                [
+                  0.550337,
+                  0.541667
+                ],
+                [
+                  0.535933,
+                  0.536111
+                ],
+                [
+                  0.520943,
+                  0.533066
+                ],
+                [
+                  0.5068,
+                  0.529167
+                ],
+                [
+                  0.492072,
+                  0.525
+                ]
+              ]
+            },
+            {
+              "frame": 7,
+              "polygon": [
+                [
+                  0.471875,
+                  0.523611
+                ],
+                [
+                  0.457858,
+                  0.530475
+                ],
+                [
+                  0.444526,
+                  0.540278
+                ],
+                [
+                  0.431197,
+                  0.550094
+                ],
+                [
+                  0.419334,
+                  0.564239
+                ],
+                [
+                  0.417969,
+                  0.590996
+                ],
+                [
+                  0.417969,
+                  0.618758
+                ],
+                [
+                  0.417969,
+                  0.64652
+                ],
+                [
+                  0.417969,
+                  0.673131
+                ],
+                [
+                  0.41875,
+                  0.700318
+                ],
+                [
+                  0.41875,
+                  0.72808
+                ],
+                [
+                  0.422178,
+                  0.753317
+                ],
+                [
+                  0.434093,
+                  0.765278
+                ],
+                [
+                  0.448414,
+                  0.770833
+                ],
+                [
+                  0.462736,
+                  0.776389
+                ],
+                [
+                  0.477058,
+                  0.781944
+                ],
+                [
+                  0.491379,
+                  0.7875
+                ],
+                [
+                  0.505633,
+                  0.793348
+                ],
+                [
+                  0.519699,
+                  0.8
+                ],
+                [
+                  0.534021,
+                  0.805556
+                ],
+                [
+                  0.548343,
+                  0.811111
+                ],
+                [
+                  0.562387,
+                  0.804367
+                ],
+                [
+                  0.574574,
+                  0.789646
+                ],
+                [
+                  0.586531,
+                  0.773944
+                ],
+                [
+                  0.597937,
+                  0.757835
+                ],
+                [
+                  0.6,
+                  0.731592
+                ],
+                [
+                  0.600781,
+                  0.704406
+                ],
+                [
+                  0.600781,
+                  0.676644
+                ],
+                [
+                  0.601562,
+                  0.650608
+                ],
+                [
+                  0.601562,
+                  0.622846
+                ],
+                [
+                  0.601562,
+                  0.595084
+                ],
+                [
+                  0.600781,
+                  0.567897
+                ],
+                [
+                  0.589361,
+                  0.555556
+                ],
+                [
+                  0.574716,
+                  0.551389
+                ],
+                [
+                  0.560394,
+                  0.545833
+                ],
+                [
+                  0.54585,
+                  0.541233
+                ],
+                [
+                  0.531427,
+                  0.536111
+                ],
+                [
+                  0.516782,
+                  0.531944
+                ],
+                [
+                  0.502136,
+                  0.527778
+                ],
+                [
+                  0.487168,
+                  0.525
+                ]
+              ]
+            },
+            {
+              "frame": 19,
+              "polygon": [
+                [
+                  0.470312,
+                  0.525
+                ],
+                [
+                  0.456304,
+                  0.531849
+                ],
+                [
+                  0.442986,
+                  0.541667
+                ],
+                [
+                  0.429888,
+                  0.552422
+                ],
+                [
+                  0.41875,
+                  0.567894
+                ],
+                [
+                  0.417969,
+                  0.595061
+                ],
+                [
+                  0.417969,
+                  0.622802
+                ],
+                [
+                  0.41875,
+                  0.648818
+                ],
+                [
+                  0.41836,
+                  0.675696
+                ],
+                [
+                  0.41875,
+                  0.703151
+                ],
+                [
+                  0.419531,
+                  0.730317
+                ],
+                [
+                  0.422184,
+                  0.756105
+                ],
+                [
+                  0.434954,
+                  0.766308
+                ],
+                [
+                  0.449192,
+                  0.772175
+                ],
+                [
+                  0.463491,
+                  0.777778
+                ],
+                [
+                  0.477801,
+                  0.783333
+                ],
+                [
+                  0.492134,
+                  0.788794
+                ],
+                [
+                  0.506422,
+                  0.794444
+                ],
+                [
+                  0.520732,
+                  0.8
+                ],
+                [
+                  0.535043,
+                  0.805556
+                ],
+                [
+                  0.549353,
+                  0.811111
+                ],
+                [
+                  0.562865,
+                  0.804907
+                ],
+                [
+                  0.575043,
+                  0.790201
+                ],
+                [
+                  0.586993,
+                  0.774513
+                ],
+                [
+                  0.597656,
+                  0.757065
+                ],
+                [
+                  0.6,
+                  0.731049
+                ],
+                [
+                  0.600781,
+                  0.703883
+                ],
+                [
+                  0.600781,
+                  0.676141
+                ],
+                [
+                  0.601562,
+                  0.648975
+                ],
+                [
+                  0.601562,
+                  0.621233
+                ],
+                [
+                  0.601562,
+                  0.593491
+                ],
+                [
+                  0.600781,
+                  0.566325
+                ],
+                [
+                  0.588031,
+                  0.555556
+                ],
+                [
+                  0.573397,
+                  0.551389
+                ],
+                [
+                  0.558763,
+                  0.547222
+                ],
+                [
+                  0.544453,
+                  0.541667
+                ],
+                [
+                  0.529819,
+                  0.5375
+                ],
+                [
+                  0.515185,
+                  0.533333
+                ],
+                [
+                  0.500551,
+                  0.529167
+                ],
+                [
+                  0.485594,
+                  0.526389
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "velocity:football:1:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:football:2:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/speed_x2.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/speed_x2.jpg"
+        },
+        "velocity:football:1:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:football:2:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/velocity-frame-7.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/velocity-frame-7.jpg"
+        },
+        "velocity:football:1:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:football:2:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/velocity-frame-19.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/velocity-frame-19.jpg"
+        },
+        "gravity:scene:1:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "gravity:scene:0.5:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/gravity_x05.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/gravity_x05.jpg"
+        },
+        "gravity:scene:1:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "gravity:scene:0.5:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/gravity-frame-7.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/gravity-frame-7.jpg"
+        },
+        "gravity:scene:1:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "gravity:scene:0.5:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/gravity-frame-19.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/gravity-frame-19.jpg"
+        },
+        "remove:football:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/remove-ball-frame-1.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/remove-ball-frame-1.jpg"
+        },
+        "remove:football:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/remove-ball-frame-7.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/remove-ball-frame-7.jpg"
+        },
+        "remove:football:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/remove-ball-frame-19.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/remove-ball-frame-19.jpg"
+        },
+        "remove:block:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/remove-block-frame-1.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/remove-block-frame-1.jpg"
+        },
+        "remove:block:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/remove-block-frame-7.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/remove-block-frame-7.jpg"
+        },
+        "remove:block:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/remove-block-frame-19.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/remove-block-frame-19.jpg"
+        },
+        "restitution:football:1:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "restitution:football:2:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/restitution-x2-frame-1.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/restitution-x2-frame-1.jpg"
+        },
+        "restitution:football:1:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "restitution:football:2:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/restitution-x2-frame-7.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/restitution-x2-frame-7.jpg"
+        },
+        "restitution:football:1:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "restitution:football:2:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/restitution-x2-frame-19.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/restitution-x2-frame-19.jpg"
+        },
+        "restitution:block:1:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "restitution:block:2:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/block-restitution-x2-frame-1.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/block-restitution-x2-frame-1.jpg"
+        },
+        "restitution:block:1:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "restitution:block:2:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/block-restitution-x2-frame-7.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/block-restitution-x2-frame-7.jpg"
+        },
+        "restitution:block:1:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "restitution:block:2:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/block-restitution-x2-frame-19.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/block-restitution-x2-frame-19.jpg"
+        },
+        "velocity:block:1:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:block:2:frame-1": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:block:1:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:block:2:frame-7": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:block:1:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        },
+        "velocity:block:2:frame-19": {
+          "video": "assets/videos/interactive/football/hd-leather039-20260930/source-1080p.mp4",
+          "poster": "assets/images/interactive/football/hd-leather039-20260930/source-1080p.jpg"
+        }
+      },
+      "editTimeline": {
+        "defaultFrame": 1,
+        "frames": [
+          1,
+          7,
+          19
+        ]
+      }
+    },
+    {
+      "id": "ramp",
+      "title": "Ramp collision",
+      "defaultMode": "remove",
+      "source": {
+        "video": "assets/videos/interactive/ramp/source.mp4",
+        "poster": "assets/images/interactive/ramp/source.jpg",
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "frameCount": 96,
+        "editTime": 0
+      },
+      "editTimeline": {
+        "frames": [
+          1,
+          23
+        ],
+        "defaultFrame": 1
+      },
+      "controls": {
+        "mass": {
+          "label": "Mass",
+          "hint": "Increase the selected ball’s mass to 20× its original value.",
+          "defaultIndex": 0,
+          "steps": [
+            {
+              "id": "20",
+              "value": 20,
+              "label": "20×"
+            }
+          ]
+        },
+        "insert": {
+          "label": "Position",
+          "hint": "Choose a position on the book. Near and far are measured from the red ball.",
+          "defaultIndex": 0,
+          "steps": [
+            {
+              "id": "near",
+              "label": "Near",
+              "value": 0
+            },
+            {
+              "id": "middle",
+              "label": "Middle",
+              "value": 0.5
+            },
+            {
+              "id": "far",
+              "label": "Far",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "objects": [
+        {
+          "id": "red",
+          "label": "Red ball",
+          "shape": "sphere",
+          "color": "red",
+          "x": 0.7007810000000001,
+          "y": 0.28125,
+          "w": 0.05625000000000002,
+          "h": 0.098612,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.672656,
+                  0.280556
+                ],
+                [
+                  0.672656,
+                  0.273611
+                ],
+                [
+                  0.673438,
+                  0.265278
+                ],
+                [
+                  0.675,
+                  0.258333
+                ],
+                [
+                  0.677344,
+                  0.251389
+                ],
+                [
+                  0.680469,
+                  0.244444
+                ],
+                [
+                  0.683594,
+                  0.240278
+                ],
+                [
+                  0.6875,
+                  0.236111
+                ],
+                [
+                  0.691406,
+                  0.233333
+                ],
+                [
+                  0.696094,
+                  0.231944
+                ],
+                [
+                  0.7,
+                  0.231944
+                ],
+                [
+                  0.704688,
+                  0.231944
+                ],
+                [
+                  0.709375,
+                  0.233333
+                ],
+                [
+                  0.713281,
+                  0.236111
+                ],
+                [
+                  0.717187,
+                  0.240278
+                ],
+                [
+                  0.720313,
+                  0.244444
+                ],
+                [
+                  0.723437,
+                  0.251389
+                ],
+                [
+                  0.725781,
+                  0.258333
+                ],
+                [
+                  0.727344,
+                  0.265278
+                ],
+                [
+                  0.728125,
+                  0.272222
+                ],
+                [
+                  0.728906,
+                  0.280556
+                ],
+                [
+                  0.728125,
+                  0.288889
+                ],
+                [
+                  0.726562,
+                  0.295833
+                ],
+                [
+                  0.725,
+                  0.302778
+                ],
+                [
+                  0.722656,
+                  0.309722
+                ],
+                [
+                  0.720313,
+                  0.316667
+                ],
+                [
+                  0.717187,
+                  0.322222
+                ],
+                [
+                  0.713281,
+                  0.325
+                ],
+                [
+                  0.709375,
+                  0.329167
+                ],
+                [
+                  0.704688,
+                  0.330556
+                ],
+                [
+                  0.7,
+                  0.330556
+                ],
+                [
+                  0.696094,
+                  0.330556
+                ],
+                [
+                  0.691406,
+                  0.327778
+                ],
+                [
+                  0.6875,
+                  0.326389
+                ],
+                [
+                  0.683594,
+                  0.322222
+                ],
+                [
+                  0.680469,
+                  0.316667
+                ],
+                [
+                  0.677344,
+                  0.311111
+                ],
+                [
+                  0.675,
+                  0.304167
+                ],
+                [
+                  0.673438,
+                  0.295833
+                ],
+                [
+                  0.672656,
+                  0.288889
+                ]
+              ]
+            },
+            {
+              "frame": 23,
+              "polygon": [
+                [
+                  0.121094,
+                  0.6125
+                ],
+                [
+                  0.121875,
+                  0.604167
+                ],
+                [
+                  0.123438,
+                  0.595833
+                ],
+                [
+                  0.125,
+                  0.5875
+                ],
+                [
+                  0.126562,
+                  0.580556
+                ],
+                [
+                  0.129688,
+                  0.573611
+                ],
+                [
+                  0.133594,
+                  0.568056
+                ],
+                [
+                  0.138281,
+                  0.563889
+                ],
+                [
+                  0.142969,
+                  0.561111
+                ],
+                [
+                  0.147656,
+                  0.559722
+                ],
+                [
+                  0.152344,
+                  0.558333
+                ],
+                [
+                  0.157031,
+                  0.559722
+                ],
+                [
+                  0.161719,
+                  0.561111
+                ],
+                [
+                  0.166406,
+                  0.5625
+                ],
+                [
+                  0.171094,
+                  0.568056
+                ],
+                [
+                  0.174219,
+                  0.573611
+                ],
+                [
+                  0.177344,
+                  0.579167
+                ],
+                [
+                  0.180469,
+                  0.5875
+                ],
+                [
+                  0.182031,
+                  0.595833
+                ],
+                [
+                  0.183594,
+                  0.604167
+                ],
+                [
+                  0.183594,
+                  0.6125
+                ],
+                [
+                  0.182812,
+                  0.620833
+                ],
+                [
+                  0.182031,
+                  0.629167
+                ],
+                [
+                  0.179688,
+                  0.6375
+                ],
+                [
+                  0.177344,
+                  0.644444
+                ],
+                [
+                  0.174219,
+                  0.651389
+                ],
+                [
+                  0.170313,
+                  0.655556
+                ],
+                [
+                  0.166406,
+                  0.661111
+                ],
+                [
+                  0.161719,
+                  0.665278
+                ],
+                [
+                  0.157031,
+                  0.666667
+                ],
+                [
+                  0.152344,
+                  0.666667
+                ],
+                [
+                  0.147656,
+                  0.668056
+                ],
+                [
+                  0.142187,
+                  0.666667
+                ],
+                [
+                  0.138281,
+                  0.661111
+                ],
+                [
+                  0.134375,
+                  0.656944
+                ],
+                [
+                  0.130469,
+                  0.651389
+                ],
+                [
+                  0.127344,
+                  0.645833
+                ],
+                [
+                  0.124219,
+                  0.6375
+                ],
+                [
+                  0.122656,
+                  0.630556
+                ],
+                [
+                  0.121094,
+                  0.620833
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blue",
+          "label": "Blue ball",
+          "shape": "sphere",
+          "color": "blue",
+          "x": 0.0964845,
+          "y": 0.6152775,
+          "w": 0.06328099999999999,
+          "h": 0.11111099999999996,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.064844,
+                  0.613889
+                ],
+                [
+                  0.065625,
+                  0.605556
+                ],
+                [
+                  0.066406,
+                  0.597222
+                ],
+                [
+                  0.06875,
+                  0.588889
+                ],
+                [
+                  0.071875,
+                  0.581944
+                ],
+                [
+                  0.075,
+                  0.575
+                ],
+                [
+                  0.078906,
+                  0.569444
+                ],
+                [
+                  0.082812,
+                  0.565278
+                ],
+                [
+                  0.0875,
+                  0.561111
+                ],
+                [
+                  0.092188,
+                  0.559722
+                ],
+                [
+                  0.096875,
+                  0.559722
+                ],
+                [
+                  0.101562,
+                  0.559722
+                ],
+                [
+                  0.10625,
+                  0.561111
+                ],
+                [
+                  0.110937,
+                  0.565278
+                ],
+                [
+                  0.115625,
+                  0.569444
+                ],
+                [
+                  0.119531,
+                  0.575
+                ],
+                [
+                  0.122656,
+                  0.580556
+                ],
+                [
+                  0.125,
+                  0.588889
+                ],
+                [
+                  0.127344,
+                  0.597222
+                ],
+                [
+                  0.128125,
+                  0.605556
+                ],
+                [
+                  0.128125,
+                  0.613889
+                ],
+                [
+                  0.128125,
+                  0.623611
+                ],
+                [
+                  0.126562,
+                  0.631944
+                ],
+                [
+                  0.125,
+                  0.638889
+                ],
+                [
+                  0.121875,
+                  0.647222
+                ],
+                [
+                  0.11875,
+                  0.654167
+                ],
+                [
+                  0.114844,
+                  0.658333
+                ],
+                [
+                  0.110937,
+                  0.6625
+                ],
+                [
+                  0.10625,
+                  0.668056
+                ],
+                [
+                  0.101562,
+                  0.669444
+                ],
+                [
+                  0.096875,
+                  0.670833
+                ],
+                [
+                  0.092188,
+                  0.669444
+                ],
+                [
+                  0.0875,
+                  0.666667
+                ],
+                [
+                  0.082812,
+                  0.6625
+                ],
+                [
+                  0.078906,
+                  0.659722
+                ],
+                [
+                  0.074219,
+                  0.654167
+                ],
+                [
+                  0.071875,
+                  0.647222
+                ],
+                [
+                  0.06875,
+                  0.640278
+                ],
+                [
+                  0.067187,
+                  0.631944
+                ],
+                [
+                  0.065625,
+                  0.623611
+                ]
+              ]
+            },
+            {
+              "frame": 23,
+              "polygon": [
+                [
+                  0.053125,
+                  0.615278
+                ],
+                [
+                  0.053125,
+                  0.606944
+                ],
+                [
+                  0.054688,
+                  0.598611
+                ],
+                [
+                  0.05625,
+                  0.590278
+                ],
+                [
+                  0.059375,
+                  0.583333
+                ],
+                [
+                  0.0625,
+                  0.576389
+                ],
+                [
+                  0.066406,
+                  0.570833
+                ],
+                [
+                  0.070312,
+                  0.566667
+                ],
+                [
+                  0.075,
+                  0.5625
+                ],
+                [
+                  0.079687,
+                  0.561111
+                ],
+                [
+                  0.084375,
+                  0.561111
+                ],
+                [
+                  0.089844,
+                  0.561111
+                ],
+                [
+                  0.094531,
+                  0.5625
+                ],
+                [
+                  0.099219,
+                  0.566667
+                ],
+                [
+                  0.103125,
+                  0.570833
+                ],
+                [
+                  0.107031,
+                  0.576389
+                ],
+                [
+                  0.110937,
+                  0.581944
+                ],
+                [
+                  0.113281,
+                  0.590278
+                ],
+                [
+                  0.114844,
+                  0.598611
+                ],
+                [
+                  0.115625,
+                  0.606944
+                ],
+                [
+                  0.116406,
+                  0.615278
+                ],
+                [
+                  0.115625,
+                  0.625
+                ],
+                [
+                  0.114844,
+                  0.633333
+                ],
+                [
+                  0.1125,
+                  0.641667
+                ],
+                [
+                  0.110156,
+                  0.648611
+                ],
+                [
+                  0.107031,
+                  0.654167
+                ],
+                [
+                  0.103125,
+                  0.659722
+                ],
+                [
+                  0.099219,
+                  0.665278
+                ],
+                [
+                  0.094531,
+                  0.668056
+                ],
+                [
+                  0.089844,
+                  0.670833
+                ],
+                [
+                  0.084375,
+                  0.670833
+                ],
+                [
+                  0.079687,
+                  0.670833
+                ],
+                [
+                  0.075,
+                  0.668056
+                ],
+                [
+                  0.070312,
+                  0.663889
+                ],
+                [
+                  0.066406,
+                  0.661111
+                ],
+                [
+                  0.0625,
+                  0.655556
+                ],
+                [
+                  0.059375,
+                  0.648611
+                ],
+                [
+                  0.05625,
+                  0.641667
+                ],
+                [
+                  0.053906,
+                  0.633333
+                ],
+                [
+                  0.053125,
+                  0.625
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow ball",
+          "shape": "sphere",
+          "color": "amber",
+          "x": 0.0367185,
+          "y": 0.504861,
+          "w": 0.051563,
+          "h": 0.08749999999999997,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.010937,
+                  0.504167
+                ],
+                [
+                  0.010937,
+                  0.497222
+                ],
+                [
+                  0.011719,
+                  0.490278
+                ],
+                [
+                  0.013281,
+                  0.483333
+                ],
+                [
+                  0.016406,
+                  0.477778
+                ],
+                [
+                  0.01875,
+                  0.472222
+                ],
+                [
+                  0.021875,
+                  0.468056
+                ],
+                [
+                  0.025,
+                  0.465278
+                ],
+                [
+                  0.028906,
+                  0.4625
+                ],
+                [
+                  0.032813,
+                  0.461111
+                ],
+                [
+                  0.036719,
+                  0.461111
+                ],
+                [
+                  0.040625,
+                  0.461111
+                ],
+                [
+                  0.044531,
+                  0.4625
+                ],
+                [
+                  0.047656,
+                  0.465278
+                ],
+                [
+                  0.050781,
+                  0.468056
+                ],
+                [
+                  0.054688,
+                  0.473611
+                ],
+                [
+                  0.057031,
+                  0.477778
+                ],
+                [
+                  0.059375,
+                  0.483333
+                ],
+                [
+                  0.060937,
+                  0.490278
+                ],
+                [
+                  0.061719,
+                  0.497222
+                ],
+                [
+                  0.0625,
+                  0.504167
+                ],
+                [
+                  0.0625,
+                  0.511111
+                ],
+                [
+                  0.060937,
+                  0.518056
+                ],
+                [
+                  0.059375,
+                  0.525
+                ],
+                [
+                  0.057031,
+                  0.530556
+                ],
+                [
+                  0.053906,
+                  0.536111
+                ],
+                [
+                  0.050781,
+                  0.540278
+                ],
+                [
+                  0.047656,
+                  0.544444
+                ],
+                [
+                  0.044531,
+                  0.547222
+                ],
+                [
+                  0.040625,
+                  0.548611
+                ],
+                [
+                  0.036719,
+                  0.548611
+                ],
+                [
+                  0.032813,
+                  0.547222
+                ],
+                [
+                  0.028906,
+                  0.545833
+                ],
+                [
+                  0.025,
+                  0.543056
+                ],
+                [
+                  0.021875,
+                  0.540278
+                ],
+                [
+                  0.01875,
+                  0.536111
+                ],
+                [
+                  0.015625,
+                  0.530556
+                ],
+                [
+                  0.013281,
+                  0.525
+                ],
+                [
+                  0.0125,
+                  0.518056
+                ],
+                [
+                  0.010937,
+                  0.511111
+                ]
+              ]
+            },
+            {
+              "frame": 23,
+              "polygon": [
+                [
+                  0.010156,
+                  0.504167
+                ],
+                [
+                  0.010156,
+                  0.497222
+                ],
+                [
+                  0.011719,
+                  0.490278
+                ],
+                [
+                  0.013281,
+                  0.483333
+                ],
+                [
+                  0.015625,
+                  0.477778
+                ],
+                [
+                  0.01875,
+                  0.472222
+                ],
+                [
+                  0.021094,
+                  0.468056
+                ],
+                [
+                  0.025,
+                  0.465278
+                ],
+                [
+                  0.028906,
+                  0.4625
+                ],
+                [
+                  0.032813,
+                  0.461111
+                ],
+                [
+                  0.036719,
+                  0.461111
+                ],
+                [
+                  0.040625,
+                  0.461111
+                ],
+                [
+                  0.044531,
+                  0.4625
+                ],
+                [
+                  0.047656,
+                  0.465278
+                ],
+                [
+                  0.051562,
+                  0.468056
+                ],
+                [
+                  0.054688,
+                  0.472222
+                ],
+                [
+                  0.057031,
+                  0.477778
+                ],
+                [
+                  0.059375,
+                  0.483333
+                ],
+                [
+                  0.060937,
+                  0.490278
+                ],
+                [
+                  0.0625,
+                  0.497222
+                ],
+                [
+                  0.0625,
+                  0.504167
+                ],
+                [
+                  0.0625,
+                  0.5125
+                ],
+                [
+                  0.060937,
+                  0.519444
+                ],
+                [
+                  0.059375,
+                  0.526389
+                ],
+                [
+                  0.057031,
+                  0.531944
+                ],
+                [
+                  0.054688,
+                  0.536111
+                ],
+                [
+                  0.051562,
+                  0.540278
+                ],
+                [
+                  0.047656,
+                  0.544444
+                ],
+                [
+                  0.044531,
+                  0.547222
+                ],
+                [
+                  0.040625,
+                  0.548611
+                ],
+                [
+                  0.036719,
+                  0.55
+                ],
+                [
+                  0.032813,
+                  0.548611
+                ],
+                [
+                  0.028906,
+                  0.547222
+                ],
+                [
+                  0.025,
+                  0.544444
+                ],
+                [
+                  0.021875,
+                  0.541667
+                ],
+                [
+                  0.01875,
+                  0.536111
+                ],
+                [
+                  0.015625,
+                  0.531944
+                ],
+                [
+                  0.013281,
+                  0.526389
+                ],
+                [
+                  0.011719,
+                  0.519444
+                ],
+                [
+                  0.010937,
+                  0.5125
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "remove:red:frame-1": {
+          "video": "assets/videos/interactive/ramp/remove_red_f1.mp4",
+          "poster": "assets/images/interactive/ramp/remove_red_f1.jpg"
+        },
+        "mass:red:20:frame-1": {
+          "video": "assets/videos/interactive/ramp/mass_red_f1.mp4",
+          "poster": "assets/images/interactive/ramp/mass_red_f1.jpg"
+        },
+        "remove:red:frame-23": {
+          "video": "assets/videos/interactive/ramp/remove_red_f23.mp4",
+          "poster": "assets/images/interactive/ramp/remove_red_f23.jpg"
+        },
+        "mass:red:20:frame-23": {
+          "video": "assets/videos/interactive/ramp/mass_red_f23.mp4",
+          "poster": "assets/images/interactive/ramp/mass_red_f23.jpg"
+        },
+        "remove:blue:frame-1": {
+          "video": "assets/videos/interactive/ramp/remove_blue_f1.mp4",
+          "poster": "assets/images/interactive/ramp/remove_blue_f1.jpg"
+        },
+        "mass:blue:20:frame-1": {
+          "video": "assets/videos/interactive/ramp/mass_blue_f1.mp4",
+          "poster": "assets/images/interactive/ramp/mass_blue_f1.jpg"
+        },
+        "remove:blue:frame-23": {
+          "video": "assets/videos/interactive/ramp/remove_blue_f23_sparse6.mp4",
+          "poster": "assets/images/interactive/ramp/remove_blue_f23_sparse6.jpg"
+        },
+        "mass:blue:20:frame-23": {
+          "video": "assets/videos/interactive/ramp/mass_blue_f23.mp4",
+          "poster": "assets/images/interactive/ramp/mass_blue_f23.jpg"
+        },
+        "remove:yellow:frame-1": {
+          "video": "assets/videos/interactive/ramp/remove_yellow_f1.mp4",
+          "poster": "assets/images/interactive/ramp/remove_yellow_f1.jpg"
+        },
+        "mass:yellow:20:frame-1": {
+          "video": "assets/videos/interactive/ramp/source.mp4",
+          "poster": "assets/images/interactive/ramp/source.jpg"
+        },
+        "remove:yellow:frame-23": {
+          "video": "assets/videos/interactive/ramp/remove_yellow_f23.mp4",
+          "poster": "assets/images/interactive/ramp/remove_yellow_f23.jpg"
+        },
+        "mass:yellow:20:frame-23": {
+          "video": "assets/videos/interactive/ramp/source.mp4",
+          "poster": "assets/images/interactive/ramp/source.jpg"
+        },
+        "insert:green:near:frame-1": {
+          "video": "assets/videos/interactive/ramp/insert_green_near.mp4?v=flux-32",
+          "poster": "assets/images/interactive/ramp/insert_green_near.jpg?v=flux-32"
+        },
+        "insert:green:middle:frame-1": {
+          "video": "assets/videos/interactive/ramp/insert_green_middle.mp4?v=flux-32",
+          "poster": "assets/images/interactive/ramp/insert_green_middle.jpg?v=flux-32"
+        },
+        "insert:green:far:frame-1": {
+          "video": "assets/videos/interactive/ramp/insert_green_far.mp4?v=flux-32",
+          "poster": "assets/images/interactive/ramp/insert_green_far.jpg?v=flux-32"
+        }
+      },
+      "insertion": {
+        "frames": [
+          1
+        ],
+        "object": {
+          "id": "green",
+          "label": "Green ball",
+          "shape": "sphere",
+          "color": "teal",
+          "w": 0.058333333333333334,
+          "h": 0.1
+        },
+        "positions": [
+          {
+            "id": "near",
+            "label": "Near",
+            "x": 0.5840277777777778,
+            "y": 0.3333333333333333,
+            "w": 0.058333333333333334,
+            "h": 0.10208333333333333
+          },
+          {
+            "id": "middle",
+            "label": "Middle",
+            "x": 0.5048611111111111,
+            "y": 0.3697916666666667,
+            "w": 0.058333333333333334,
+            "h": 0.10416666666666667
+          },
+          {
+            "id": "far",
+            "label": "Far",
+            "x": 0.36527777777777776,
+            "y": 0.4322916666666667,
+            "w": 0.059722222222222225,
+            "h": 0.10416666666666667
+          }
+        ],
+        "start": {
+          "x": 0.5840277777777778,
+          "y": 0.38437499999999997
+        },
+        "end": {
+          "x": 0.36527777777777776,
+          "y": 0.484375
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "title": "Two-ball collision",
+      "subtitle": "Removal, mass & insertion",
+      "defaultMode": "remove",
+      "parameterDemo": true,
+      "source": {
+        "video": "assets/videos/interactive/pool/source-first-window.mp4",
+        "poster": "assets/images/interactive/pool/source.jpg",
+        "editTime": 0,
+        "width": 1280,
+        "height": 720,
+        "fps": 24,
+        "frameCount": 77
+      },
+      "editTimeline": {
+        "defaultFrame": 1,
+        "frames": [
+          1
+        ]
+      },
+      "controls": {
+        "mass": {
+          "label": "Mass",
+          "hint": "Increase the selected ball's mass to 3× its original value.",
+          "defaultIndex": 0,
+          "steps": [
+            {
+              "id": "3",
+              "value": 3,
+              "label": "3×"
+            }
+          ]
+        },
+        "insert": {
+          "label": "Position",
+          "hint": "Choose a position on the pool table.",
+          "defaultIndex": 1,
+          "steps": [
+            {
+              "id": "near",
+              "label": "Near",
+              "value": 0.25
+            },
+            {
+              "id": "middle",
+              "label": "Middle",
+              "value": 0.5
+            },
+            {
+              "id": "far",
+              "label": "Far",
+              "value": 0.75
+            }
+          ]
+        }
+      },
+      "objects": [
+        {
+          "id": "cue",
+          "label": "White ball",
+          "shape": "sphere",
+          "color": "slate",
+          "x": 0.3355,
+          "y": 0.6583,
+          "w": 0.0383,
+          "h": 0.0694,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.326,
+                  0.6236
+                ],
+                [
+                  0.345,
+                  0.6236
+                ],
+                [
+                  0.3547,
+                  0.635
+                ],
+                [
+                  0.3547,
+                  0.6817
+                ],
+                [
+                  0.345,
+                  0.6931
+                ],
+                [
+                  0.326,
+                  0.6931
+                ],
+                [
+                  0.3164,
+                  0.6817
+                ],
+                [
+                  0.3164,
+                  0.635
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "target",
+          "label": "Black ball",
+          "shape": "sphere",
+          "color": "blue",
+          "x": 0.5,
+          "y": 0.4875,
+          "w": 0.0312,
+          "h": 0.0584,
+          "edits": [
+            "remove",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.492,
+                  0.4583
+                ],
+                [
+                  0.508,
+                  0.4583
+                ],
+                [
+                  0.5156,
+                  0.466
+                ],
+                [
+                  0.5156,
+                  0.509
+                ],
+                [
+                  0.508,
+                  0.5167
+                ],
+                [
+                  0.492,
+                  0.5167
+                ],
+                [
+                  0.4844,
+                  0.509
+                ],
+                [
+                  0.4844,
+                  0.466
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "remove:cue:frame-1": {
+          "video": "assets/videos/interactive/pool/remove-cue-first-window.mp4",
+          "poster": "assets/images/interactive/pool/remove-cue.jpg"
+        },
+        "remove:target:frame-1": {
+          "video": "assets/videos/interactive/pool/remove-target-first-window.mp4",
+          "poster": "assets/images/interactive/pool/remove-target.jpg"
+        },
+        "mass:cue:3:frame-1": {
+          "video": "assets/videos/interactive/pool/mass-cue-3x-first-window.mp4",
+          "poster": "assets/images/interactive/pool/mass-cue-3x.jpg"
+        },
+        "mass:target:3:frame-1": {
+          "video": "assets/videos/interactive/pool/mass-target-3x-first-window.mp4",
+          "poster": "assets/images/interactive/pool/mass-target-3x.jpg"
+        },
+        "insert:yellow:near:frame-1": {
+          "video": "assets/videos/interactive/pool/insert-yellow-near.mp4",
+          "poster": "assets/images/interactive/pool/insert-yellow-near.jpg"
+        },
+        "insert:yellow:middle:frame-1": {
+          "video": "assets/videos/interactive/pool/insert-yellow-middle.mp4",
+          "poster": "assets/images/interactive/pool/insert-yellow-middle.jpg"
+        },
+        "insert:yellow:far:frame-1": {
+          "video": "assets/videos/interactive/pool/insert-yellow-far.mp4",
+          "poster": "assets/images/interactive/pool/insert-yellow-far.jpg"
+        }
+      },
+      "insertion": {
+        "surface": "pool table",
+        "frames": [
+          1
+        ],
+        "object": {
+          "id": "yellow",
+          "label": "Yellow ball",
+          "shape": "sphere",
+          "color": "amber",
+          "w": 0.030555555555555555,
+          "h": 0.052083333333333336
+        },
+        "positions": [
+          {
+            "id": "near",
+            "label": "Near",
+            "x": 0.3840277777777778,
+            "y": 0.60625,
+            "w": 0.030555555555555555,
+            "h": 0.05625
+          },
+          {
+            "id": "middle",
+            "label": "Middle",
+            "x": 0.4270833333333333,
+            "y": 0.5625,
+            "w": 0.030555555555555555,
+            "h": 0.052083333333333336
+          },
+          {
+            "id": "far",
+            "label": "Far",
+            "x": 0.46597222222222223,
+            "y": 0.521875,
+            "w": 0.027777777777777776,
+            "h": 0.05
+          }
+        ],
+        "start": {
+          "x": 0.3840277777777778,
+          "y": 0.6343749999999999
+        },
+        "end": {
+          "x": 0.46597222222222223,
+          "y": 0.546875
+        }
+      }
+    },
+    {
+      "id": "real-balls",
+      "title": "Two balls",
+      "subtitle": "Removal, velocity & mass",
+      "defaultMode": "remove",
+      "parameterDemo": true,
+      "source": {
+        "video": "assets/videos/interactive/real-balls/crop-16x9/source.mp4",
+        "poster": "assets/images/interactive/real-balls/crop-16x9/source.jpg",
+        "editTime": 0,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frameCount": 90
+      },
+      "editTimeline": {
+        "frames": [
+          1
+        ],
+        "defaultFrame": 1
+      },
+      "controls": {
+        "velocity": {
+          "label": "Velocity",
+          "hint": "Reduce the selected ball's initial velocity to half its original value.",
+          "defaultIndex": 0,
+          "steps": [
+            {
+              "id": "0.5",
+              "value": 0.5,
+              "label": "0.5×"
+            }
+          ]
+        },
+        "mass": {
+          "label": "Mass",
+          "hint": "Increase the selected ball's mass to 3× its original value.",
+          "defaultIndex": 0,
+          "steps": [
+            {
+              "id": "3",
+              "value": 3,
+              "label": "3×"
+            }
+          ]
+        }
+      },
+      "objects": [
+        {
+          "id": "blue",
+          "label": "Blue ball",
+          "color": "blue",
+          "shape": "sphere",
+          "x": 0.15,
+          "y": 0.49382716049382713,
+          "w": 0.07777777777777778,
+          "h": 0.14320987654320988,
+          "edits": [
+            "remove",
+            "velocity",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.188889,
+                  0.4938275555555555
+                ],
+                [
+                  0.187564,
+                  0.5123602962962963
+                ],
+                [
+                  0.183679,
+                  0.5296296296296297
+                ],
+                [
+                  0.177499,
+                  0.5444598518518519
+                ],
+                [
+                  0.169444,
+                  0.5558388148148148
+                ],
+                [
+                  0.160065,
+                  0.5629925925925925
+                ],
+                [
+                  0.15,
+                  0.5654317037037037
+                ],
+                [
+                  0.139935,
+                  0.5629925925925925
+                ],
+                [
+                  0.130556,
+                  0.5558388148148148
+                ],
+                [
+                  0.122501,
+                  0.5444598518518519
+                ],
+                [
+                  0.116321,
+                  0.5296296296296297
+                ],
+                [
+                  0.112436,
+                  0.5123602962962963
+                ],
+                [
+                  0.111111,
+                  0.4938275555555555
+                ],
+                [
+                  0.112436,
+                  0.4752948148148148
+                ],
+                [
+                  0.116321,
+                  0.4580242962962963
+                ],
+                [
+                  0.122501,
+                  0.44319525925925923
+                ],
+                [
+                  0.130556,
+                  0.4318151111111111
+                ],
+                [
+                  0.139935,
+                  0.4246625185185185
+                ],
+                [
+                  0.15,
+                  0.4222222222222222
+                ],
+                [
+                  0.160065,
+                  0.4246625185185185
+                ],
+                [
+                  0.169444,
+                  0.4318151111111111
+                ],
+                [
+                  0.177499,
+                  0.44319525925925923
+                ],
+                [
+                  0.183679,
+                  0.4580242962962963
+                ],
+                [
+                  0.187564,
+                  0.4752948148148148
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow ball",
+          "color": "amber",
+          "shape": "sphere",
+          "x": 0.9208333333333333,
+          "y": 0.4740740740740741,
+          "w": 0.08333333333333333,
+          "h": 0.14320987654320988,
+          "edits": [
+            "remove",
+            "velocity",
+            "mass"
+          ],
+          "track": [
+            {
+              "frame": 1,
+              "polygon": [
+                [
+                  0.9625,
+                  0.4740740740740741
+                ],
+                [
+                  0.96108,
+                  0.4926068148148148
+                ],
+                [
+                  0.956918,
+                  0.5098761481481481
+                ],
+                [
+                  0.950296,
+                  0.5247063703703703
+                ],
+                [
+                  0.941667,
+                  0.5360853333333333
+                ],
+                [
+                  0.931617,
+                  0.5432391111111111
+                ],
+                [
+                  0.920833,
+                  0.5456794074074074
+                ],
+                [
+                  0.910049,
+                  0.5432391111111111
+                ],
+                [
+                  0.9,
+                  0.5360853333333333
+                ],
+                [
+                  0.891371,
+                  0.5247063703703703
+                ],
+                [
+                  0.884749,
+                  0.5098761481481481
+                ],
+                [
+                  0.880586,
+                  0.4926068148148148
+                ],
+                [
+                  0.879167,
+                  0.4740740740740741
+                ],
+                [
+                  0.880586,
+                  0.4555413333333333
+                ],
+                [
+                  0.884749,
+                  0.438272
+                ],
+                [
+                  0.891371,
+                  0.42344177777777775
+                ],
+                [
+                  0.9,
+                  0.41206281481481477
+                ],
+                [
+                  0.910049,
+                  0.404909037037037
+                ],
+                [
+                  0.920833,
+                  0.40246874074074074
+                ],
+                [
+                  0.931617,
+                  0.404909037037037
+                ],
+                [
+                  0.941667,
+                  0.41206281481481477
+                ],
+                [
+                  0.950296,
+                  0.42344177777777775
+                ],
+                [
+                  0.956918,
+                  0.438272
+                ],
+                [
+                  0.96108,
+                  0.4555413333333333
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "remove:blue:frame-1": {
+          "video": "assets/videos/interactive/real-balls/crop-16x9/remove-blue.mp4",
+          "poster": "assets/images/interactive/real-balls/crop-16x9/remove-blue.jpg"
+        },
+        "remove:yellow:frame-1": {
+          "video": "assets/videos/interactive/real-balls/crop-16x9/remove-yellow.mp4",
+          "poster": "assets/images/interactive/real-balls/crop-16x9/remove-yellow.jpg"
+        },
+        "velocity:blue:0.5:frame-1": {
+          "video": "assets/videos/interactive/real-balls/crop-16x9/velocity-blue-half.mp4",
+          "poster": "assets/images/interactive/real-balls/crop-16x9/velocity-blue-half.jpg"
+        },
+        "mass:yellow:3:frame-1": {
+          "video": "assets/videos/interactive/real-balls/crop-16x9/mass-yellow-3x.mp4",
+          "poster": "assets/images/interactive/real-balls/crop-16x9/mass-yellow-3x.jpg"
+        },
+        "mass:blue:3:frame-1": {
+          "video": "assets/videos/interactive/real-balls/crop-16x9/mass-blue-3x.mp4",
+          "poster": "assets/images/interactive/real-balls/crop-16x9/mass-blue-3x.jpg"
+        },
+        "velocity:yellow:0.5:frame-1": {
+          "video": "assets/videos/interactive/real-balls/crop-16x9/velocity-yellow-half.mp4",
+          "poster": "assets/images/interactive/real-balls/crop-16x9/velocity-yellow-half.jpg"
+        }
+      }
+    }
+  ]
+}

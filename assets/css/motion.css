@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Hero backdrop and motion
+   The backdrop aura is always drawn. Everything that moves
+   sits behind prefers-reduced-motion: no-preference, so reduced-motion visitors
+   get the same page, standing still.
+   ========================================================================== */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------------- Hero backdrop ---------------- */
+.publication-header { position: relative; overflow: hidden; background: #fff; }
+.publication-header > .container, .cover-next { position: relative; z-index: 1; }
+.hero-backdrop, .hero-aura { position: absolute; inset: 0; pointer-events: none; }
+.hero-backdrop { z-index: 0; }
+
+/* Cool aura: five soft colour fields. --x0/--x1 and --y0/--y1 are the sway
+   extremes used by the motion block below, in percent of the blob's own size. */
+.aura-blob { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, transparent 100%); }
+.aura-steel  { --c: rgba(89, 143, 187, .30);  left: -12%; top: -10%; width: 62%; height: 72%; --x0: -8%;  --x1: 50%; --y0: -8%;  --y1: 44%; }
+.aura-sky    { --c: rgba(150, 202, 238, .30); left: 46%;  top: -6%;  width: 58%; height: 64%; --x0: -52%; --x1: 8%;  --y0: -8%;  --y1: 46%; }
+.aura-sand   { --c: rgba(240, 220, 196, .32); left: 24%;  top: 14%;  width: 50%; height: 54%; --x0: -46%; --x1: 46%; --y0: -22%; --y1: 44%; }
+.aura-mint   { --c: rgba(122, 190, 178, .20); left: 4%;   top: 42%;  width: 54%; height: 58%; --x0: -8%;  --x1: 56%; --y0: -50%; --y1: 8%; }
+.aura-violet { --c: rgba(160, 146, 200, .20); left: 40%;  top: 44%;  width: 54%; height: 58%; --x0: -56%; --x1: 10%; --y0: -52%; --y1: 8%; }
+
+/* ---------------- Header: reading progress and sliding nav underline ---------------- */
+.site-header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, #315f84, #39756d, #75618a);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.site-header.is-scrolled::after { opacity: 1; }
+
+.nav-indicator { display: none; }
+@media (min-width: 801px) {
+  .site-nav.has-indicator { position: relative; }
+  .site-nav.has-indicator .nav-indicator {
+    display: block;
+    position: absolute; left: 0; top: 0;
+    width: var(--ind-w, 0); height: 2px;
+    transform: translate(var(--ind-x, 0), var(--ind-y, 0));
+    border-radius: 2px;
+    background: var(--deep-blue);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .4s var(--ease-out), width .4s var(--ease-out), opacity .2s ease;
+  }
+  .site-nav.has-indicator.has-current .nav-indicator { opacity: 1; }
+  .site-nav.has-indicator > a[aria-current="location"] { text-decoration: none; }
+  .nav-dropdown summary { transition: color .2s ease; }
+  .nav-dropdown summary.is-current { color: var(--deep-blue); }
+}
+
+@media print {
+  .reveal { opacity: 1 !important; }
+}
+
+/* ---------------- Motion ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Aura: each field sways on x, y and scale with unrelated periods ---- */
+  .hero-backdrop { animation: backdrop-bloom 1.8s ease-out backwards; }
+  .hero-aura {
+    transform: translate3d(calc(var(--px, 0) * 44px), calc(var(--py, 0) * 30px), 0);
+    transition: transform 1.4s var(--ease-out);
+  }
+  .aura-blob {
+    will-change: transform, translate, scale;
+    animation:
+      aura-sway-x 19s ease-in-out infinite alternate,
+      aura-sway-y 27s ease-in-out infinite alternate,
+      aura-breathe 15s ease-in-out infinite alternate;
+  }
+  .aura-steel  { animation-duration: 19s, 27s, 15s; animation-delay: -3s, -11s, -6s; }
+  .aura-sky    { animation-duration: 23s, 17s, 13s; animation-delay: -14s, -5s, -9s; }
+  .aura-sand   { animation-duration: 16s, 22s, 18s; animation-delay: -8s, -2s, -12s; }
+  .aura-mint   { animation-duration: 21s, 14s, 17s; animation-delay: -17s, -7s, -3s; }
+  .aura-violet { animation-duration: 25s, 18s, 14s; animation-delay: -6s, -13s, -1s; }
+
+  @keyframes backdrop-bloom { from { opacity: 0; } }
+  @keyframes aura-sway-x {
+    from { translate: var(--x0, -20%) 0; }
+    to   { translate: var(--x1, 20%) 0; }
+  }
+  @keyframes aura-sway-y {
+    from { transform: translate3d(0, var(--y0, -20%), 0); }
+    to   { transform: translate3d(0, var(--y1, 20%), 0); }
+  }
+  @keyframes aura-breathe {
+    from { scale: .86; }
+    to   { scale: 1.2; }
+  }
+
+  .publication-header.is-offscreen .hero-backdrop * { animation-play-state: paused; }
+
+  /* ---- Hero load-in (fill backwards, so hover transitions keep working afterwards) ---- */
+  @keyframes header-in { from { opacity: 0; transform: translateY(-100%); } }
+  @keyframes rise-in   { from { opacity: 0; transform: translateY(18px); } }
+  /* Rigid bodies do not squash: each title block drops tilted, lands, rocks once and settles */
+  @keyframes block-drop {
+    0%   { opacity: 0; transform: translateY(-46px) rotate(calc(var(--tilt, 1) * -7deg)); animation-timing-function: cubic-bezier(.55, 0, .9, .6); }
+    14%  { opacity: 1; }
+    52%  { transform: translateY(0) rotate(0deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+    68%  { transform: translateY(-7px) rotate(calc(var(--tilt, 1) * 1.6deg)); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+    84%  { transform: translateY(0) rotate(0deg); animation-timing-function: ease-out; }
+    92%  { transform: translateY(-1.5px) rotate(calc(var(--tilt, 1) * .4deg)); animation-timing-function: ease-in; }
+    100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes mark-sweep { from { background-size: 0% 100%; } }
+
+  .site-header { animation: header-in .7s var(--ease-out) backwards; }
+
+  .brand-block { animation: block-drop .9s linear backwards; }
+  .brand-block:nth-child(1) { animation-delay: .15s; }
+  .brand-block:nth-child(2) { animation-delay: .27s; --tilt: -1; }
+  .brand-block:nth-child(3) { animation-delay: .39s; }
+
+  .title-description        { animation: rise-in .7s var(--ease-out) .62s backwards; }
+  .cover-lead               { animation: rise-in .7s var(--ease-out) .76s backwards; }
+  .cover-lead strong        { animation: mark-sweep .9s var(--ease-out) 1.5s backwards; }
+  .publication-authors      { animation: rise-in .65s var(--ease-out) .9s backwards; }
+  .publication-affiliations { animation: rise-in .65s var(--ease-out) .97s backwards; }
+  .institution-logos        { animation: rise-in .65s var(--ease-out) 1.04s backwards; }
+  .resource-link            { animation: rise-in .6s var(--ease-out) backwards; }
+  .resource-link:nth-child(1) { animation-delay: 1.12s; }
+  .resource-link:nth-child(2) { animation-delay: 1.17s; }
+  .resource-link:nth-child(3) { animation-delay: 1.22s; }
+  .resource-link:nth-child(4) { animation-delay: 1.27s; }
+  .cover-next               { animation: rise-in .7s var(--ease-out) 1.5s backwards; }
+
+  /* ---- Scroll reveal: motion.js tags below-the-fold blocks and animates them in ---- */
+  .reveal { opacity: 0; }
+
+  /* ---- Content swaps ---- */
+  @keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.975); } }
+  .comparison-grid .media-column { animation: card-in .55s var(--ease-out) backwards; }
+  .comparison-grid .media-column:nth-child(2) { animation-delay: 50ms; }
+  .comparison-grid .media-column:nth-child(3) { animation-delay: 100ms; }
+  .comparison-grid .media-column:nth-child(4) { animation-delay: 150ms; }
+  .comparison-grid .media-column:nth-child(5) { animation-delay: 200ms; }
+  .comparison-grid .media-column:nth-child(6) { animation-delay: 250ms; }
+
+  /* ---- Hover and press feedback ---- */
+  .resource-link svg { transition: transform .3s var(--ease-spring); }
+  .resource-link:hover svg { transform: scale(1.14) rotate(-8deg); }
+
+  /* Sticker cards: lift and straighten on hover, squash onto the page when pressed */
+  @keyframes doodle-jiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25%      { transform: rotate(-11deg) scale(1.1); }
+    55%      { transform: rotate(9deg) scale(1.1); }
+    80%      { transform: rotate(-3deg) scale(1.03); }
+  }
+  .contribution-card { transition: transform .28s var(--ease-spring), box-shadow .28s var(--ease-out); }
+  .contribution-card:hover { transform: translate(-2px, -4px) rotate(0deg); box-shadow: 8px 10px 0 var(--accent); }
+  .contribution-card:active { transform: translate(3px, 4px) rotate(0deg); box-shadow: 2px 2px 0 var(--accent); }
+  .contribution-doodle { transform-origin: 50% 60%; }
+  .contribution-card:hover .contribution-doodle { animation: doodle-jiggle .6s ease-in-out; }
+
+  /* Demo sticker buttons: lift on hover, press flat when clicked or chosen */
+  .demo-mode, .demo-object, .demo-controls > .demo-play, .demo-reset, .demo-scene-tab {
+    transition: translate .18s var(--ease-spring), rotate .18s var(--ease-out), box-shadow .18s var(--ease-out), background .15s, color .15s, border-color .15s;
+  }
+  .demo-mode:not(:disabled):not([aria-pressed="true"]):hover, .demo-object:not([aria-pressed="true"]):hover { translate: -1px -2px; box-shadow: 4px 5px 0 var(--ink-line); }
+  .demo-mode:not(:disabled):active, .demo-object:active { translate: 1.5px 2px; box-shadow: 1px 1px 0 var(--ink-line); }
+  .demo-controls > .demo-play:not(:disabled):hover { translate: -1px -2px; box-shadow: 6px 7px 0 var(--ink-line); }
+  .demo-controls > .demo-play:not(:disabled):active { translate: 3px 4px; box-shadow: 1px 1px 0 var(--ink-line); }
+  .demo-reset:hover { rotate: -90deg; }
+  .demo-scene-tab:not([aria-selected="true"]):hover { translate: 0 -2px; }
+
+  .method-figure-link { transition: transform .3s var(--ease-out), box-shadow .3s ease; }
+  .method-figure-link:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(35, 58, 79, .13); }
+
+  .figure-expand span, .benchmark-link span { display: inline-block; transition: transform .25s var(--ease-out); }
+  .figure-expand:hover span, .benchmark-link a:hover span { transform: translate(2px, -2px); }
+
+  .comparison-cases button { transition: background .18s, border-color .18s, color .18s, transform .15s var(--ease-out); }
+  .comparison-play, .copy-button { transition: background .18s, transform .15s var(--ease-out); }
+  .comparison-cases button:active, .comparison-play:not(:disabled):active, .copy-button:not(:disabled):active { transform: scale(.95); }
+}
+
+/* The dropdown slides in only in the desktop layout, where it is a floating panel */
+@media (prefers-reduced-motion: no-preference) and (min-width: 801px) {
+  @keyframes menu-in { from { opacity: 0; transform: translateX(-50%) translateY(-6px); } }
+  .nav-dropdown[open] .dropdown-menu { animation: menu-in .22s var(--ease-out); }
+}
